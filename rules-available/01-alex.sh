@@ -41,7 +41,7 @@ current_object_d[$count]="0.0.0.0/0"
 ########################################################
 
 
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -j ACCEPT            ## Alex PC2
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## Alex PC2
 $FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -p udp -m multiport --dport 53 -j ACCEPT            ## Alex PC2
 #$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -d $NET_DMZ1 -j ACCEPT            ## Alex PC2
 
