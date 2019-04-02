@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+#
+# FIREWALL SCRIPT
+# Version 1.0 2006
+# Version 1.5 2009
+# Version 2.0 2012
+# Version 2.2 2013
+# Version 2.5 2013
+# Version 3.0 2018
+# (c) @huwutze 2006-19 Version 3.1
+#
+# Einfaches, übersichtliches und dynamisch erweiterbares Script
+#
+#
+#
+
+## Zwingend einzutragen
+## Eintrag sollte unique sein!
+rulename="ALEX"
+
+## nicht verändern
+## Diese beiden Zeilen erzeugen ein Array, welches in der "ende.sh" eingelesen und
+## und entsprechend verarbeitet wird.
+count=$(( $count + 1 ))
+forwardrule[$count]="$rulename"
+## Container"$rulename" definieren
+$FW -N $rulename
+########################################################
+## Angabe ob das Regelset für ein Netzwerk zuständig sein soll oder nur für einen Host
+## Wird diese Variable nicht gesetzt oder ist nicht vorhanden, wird das Script
+## zwar ordentlich funktionieren, das Logging aber wird nicht korrekt angezeigt,
+## da die Firewall sonst nicht nach den einzelnen Netzwerken unterscheiden kann
+## Zudem wird "current_object_s" für das definieren der Rückrouten benötigt,
+## damit der Router weiß, wohin die Antwortpakete gesendet werden dürfen.
+## "current_object_d" kann jedoch leer bleiben.
+######
+## Source Host or Net
+current_object_s[$count]="10.10.10.61"
+## Destination Host or Net
+current_object_d[$count]="0.0.0.0/0"
+########################################################
+
+
+#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -j ACCEPT            ## Alex PC2
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -d $NET_INTERN -j ACCEPT            ## Alex PC2
+#$FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -s 10.10.10.61 -d $NET_DMZ1 -j ACCEPT            ## Alex PC2
+
+
+
+
+
+########################################################
