@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#
+# FIREWALL SCRIPT
+# (c) M. Glotz 2006-17 Version 3.0
+# Einfaches und übersichtliches Script welches direkt aus der /etc/rc.local
+# aufgerufen werden kann
+#
+#
+#
+
+rulename="SRV-INT"
+count=$(( $count + 1 ))
+forwardrule[$count]="$rulename"
+## Container"$rulename" definieren
+$FW -N $rulename
+########################################################
+current_object_s[$count]="192.168.104.11"
+current_object_d[$count]="0.0.0.0/0"
+
+
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
+
+
+## für die Updates des Servers
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## isp
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## tserver
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.52 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## kleiner Fernseher
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## freimeuterer
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## cryptpad
+
+
+
+########################################################
