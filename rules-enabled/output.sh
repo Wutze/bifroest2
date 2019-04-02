@@ -1,0 +1,1 @@
+../rules-available/output.sh
