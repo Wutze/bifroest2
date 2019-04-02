@@ -19,7 +19,7 @@
 # Important! The firewall also blocks the communication to itself,
 # i.e. localhost, and must therefore also be specified!
 
-# Der Router soll eigentlich nur Pakete transportieren (Transport).
+# Der Router soll eigentlich nur Pakete transportieren (FORWARD).
 # Ausnahmen sind unter Umständen eingehende (Input) Anfragen
 # nach Ping, die er auch beantworten darf (Output).
 # Wichtig! Die Firewall blockiert auch die Kommunikation mich sich selbst,
