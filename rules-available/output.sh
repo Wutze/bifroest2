@@ -34,7 +34,8 @@ $FW -A OUTPUT -p icmp -j ACCEPT                                         # ping
 $FW -A OUTPUT -p tcp -o $DEV_DMZ1 -m multiport --dport 80,443 -j ACCEPT		## http, https -> Internet/Updates
 $FW -A OUTPUT -p udp --dport 53 -d $DNS_INTERN1 -j ACCEPT		## DNS Serverabfrage zulassen nur intern
 $FW -A OUTPUT -o $DEV_INTERN -d $DNS_INTERN -p udp -m multiport --dport 67 -j ACCEPT
-$FW -A OUTPUT -o $DEV_INTERN -d $DNS_INTERN -p udp -m multiport --dport 67 -j ACCEPT
+$FW -A OUTPUT -o $DEV_INTERN -d $DNS_DMZ1 -p udp -m multiport --dport 67 -j ACCEPT
+$FW -A OUTPUT -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT	# NTP
 
 #$FW -A OUTPUT -p tcp --dport 53 -d $DNS3 -j ACCEPT		## DNS Serverabfrage zulassen nur intern
 
