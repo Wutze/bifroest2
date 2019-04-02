@@ -14,7 +14,7 @@ forwardrule[$count]="$rulename"
 ## Container"$rulename" definieren
 $FW -N $rulename
 ########################################################
-current_object_s[$count]="192.168.104.11"
+current_object_s[$count]="192.168.104.0/26"
 current_object_d[$count]="0.0.0.0/0"
 
 
@@ -25,12 +25,16 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p udp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
 
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.2 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## pc
+
+
+
 ## für die Updates des Servers
-#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## isp
-#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## tserver
-#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.52 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## kleiner Fernseher
-#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## freimeuterer
-#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multiport --dport 53,80,443 -j ACCEPT          ## cryptpad
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## isp
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## tserver
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.52 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## kleiner Fernseher
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## freimeuterer
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cryptpad
 
 
 
