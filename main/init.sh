@@ -22,10 +22,11 @@ $FW -t nat -F
 $FW -P INPUT $DEFAULT_STATUS
 $FW -P FORWARD $DEFAULT_STATUS
 $FW -P OUTPUT $DEFAULT_STATUS
-$FW -N TRANSPORT
 
+# Erweitertes Logging nach /var/log/syslog ein/ausschalten
+# Die Variable wird per Default in der firewall.conf gesetzt,
+# sie kann aber auch mit ./firewall logon|logoff ein oder ausgeschaltet werden
 case $LOGFW in
         0) LOG_LIMITER="-m limit" ;;
-        1) LOG_LIMITER=""
-		;;
+        1) LOG_LIMITER="";;
 esac
