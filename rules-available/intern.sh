@@ -30,19 +30,21 @@ $FW -N $rulename
 ## "current_object_d" kann jedoch leer bleiben.
 ######
 ## Source Host or Net
-current_object_s[$count]="1182.168.104.64/26"
+current_object_s[$count]="192.168.104.64/26"
 ## Destination Host or Net
 current_object_d[$count]="0.0.0.0/0"
 ########################################################
 
 
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.100 -p tcp -m multiport --dport 80,443 -j ACCEPT	## gitlab2.home
 
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 192.168.104.100 -p tcp -m multiport --dport 80,443 -j ACCEPT	## GabiPhone
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 192.168.104.100 -p udp -m multiport --dport 53 -j ACCEPT		##
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 192.168.104.100 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 192.168.104.101 -p tcp -m multiport --dport 80,443 -j ACCEPT	## MicroPhone
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 192.168.104.101 -p udp -m multiport --dport 53 -j ACCEPT		##
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 192.168.104.101 -p tcp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.100 -p tcp -m multiport --dport 80,443 -j ACCEPT	## GabiPhone
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.100 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.100 -p tcp -m multiport --dport 53 -j ACCEPT		##
+
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.101 -p tcp -m multiport --dport 80,443 -j ACCEPT	## MicroPhone
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
 ########################################################
