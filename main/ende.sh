@@ -52,6 +52,7 @@ do
 	$FW -A ${forwardrule[i]} -m state --state RELATED,ESTABLISHED -j ACCEPT
 	# ?? braucht es das überhaupt?!
 	#$FW -A FORWARD $var_s2 -m state --state RELATED,ESTABLISHED -j ${forwardrule[i]}
+	$FW -A FORWARD -m state --state RELATED,ESTABLISHED -j ${forwardrule[i]}
 
 	$FW -A ${forwardrule[i]} $LOG_LIMITER -j LOG --log-prefix "[FW] DENY-"${forwardrule[i]}" "
 	$FW -A ${forwardrule[i]} -j DROP
