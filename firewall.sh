@@ -12,6 +12,7 @@
 # Twitter -> @HuWutze
 # Repo: home
 #cd /opt/firewall
+
 ## Debug your Script
 ## Start this Script with: DEBUG=1 ./firewall.sh [Options]
 test -z "$DEBUG" || set -x
@@ -98,21 +99,25 @@ restore(){
 start_fw() {
 	# Firwall wird vorbereitet
 	# als erstes alle Regeln loeschen
-	source main/init.sh
-	# nun neu aufbauen
+	# danach die Firewall neu aufbauen
 	# Initialisierung der Firewall mit dem Standard-Regeln
-	# und allen zusätzlichen Regeln
-	# Diese werden hier eingelesen und müssen in rules-enabled/ liegen
-
+	source main/init.sh
+	
+	# Nun alle zusätzlichen Regeln einlesen
+	# Die Regeln sollten alle in rules-available/ 
+	# Ein Sym-Link nach rules-enabled/ "schaltet" diese dann automatisch hinzu
+	# einlesen der Regeln jetzt:
 	source <(cat rules-enabled/*.sh) >&2
 
-	# Abschluss Konfiguration Firewall
-	# Den eigentlichen Teil des NAT-Routungs aktivieren
+	# Konfiguration Firewall abschließen und alle Regeln in die Tabellen eintragen
+	# Routungs aktivieren, Forwarding, Masquerade usw.
 	# Wichtig!
 	# In den einzelnen eigenen Transport-Regeln müssen diese beiden Zeilen vorhanden sein
 	# count=$(( $count + 1 ))
 	# forward-rule[$count]=$rolename
-
+	# Mit Hilfe dieser beiden zeilen werden die Reglen voneinander getrennt im logging
+	# unter /var/log/syslog dargestellt
+	# Bitte die Doku beachten!
 	source main/ende.sh
 
 	# Script ist durch
