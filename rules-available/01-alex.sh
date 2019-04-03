@@ -49,9 +49,17 @@ $FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.61 -p ICMP -j ACCEPT   
 
 $FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -s 10.10.10.61 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## HTTP/S
 
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -d $NET_DMZ1 -j ACCEPT            ## Alex PC2
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.50 -j ACCEPT		## Alex PC1
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.50 -d $DNS_INTERN1 -j ACCEPT		## Alex PC1
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -s 10.10.10.50 -j ACCEPT		## Alex PC1
 
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.52 -j ACCEPT		## Alex PS4
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.52 -d $DNS_INTERN1 -j ACCEPT		## Alex PS4
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -s 10.10.10.52 -j ACCEPT		## Alex PS4
 
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.54 -j ACCEPT		## Alex PC2
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.54 -d $DNS_INTERN1 -j ACCEPT		## Alex PC2
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -s 10.10.10.54 -j ACCEPT		## Alex PC2
 
 
 
