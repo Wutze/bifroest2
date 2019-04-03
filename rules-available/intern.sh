@@ -11,7 +11,7 @@
 #
 # Twitter -> @HuWutze
 
-rulename="intern"
+rulename="INTERN"
 
 ## nicht verändern
 ## Diese beiden Zeilen erzeugen ein Array, welches in der "ende.sh" eingelesen und
