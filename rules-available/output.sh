@@ -41,7 +41,7 @@ $FW -A OUTPUT -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT	# NTP
 
 # Spezialfall proxy_pass mit Nginx und Zugriff auf Webserver in der DMZ
 $FW -A OUTPUT -p tcp -o $DEV_DMZ1 -m multiport --dport 80,81,443,3000 -j ACCEPT		## Proxy-Weiterleitungen
-$FW -A OUTPUT -p tcp -o $DEV_INTERN -m multiport --dport 80 -j ACCEPT		## Proxy-Weiterleitungen
+$FW -A OUTPUT -p tcp -o $DEV_INTERN -m multiport --dport 80,3000 -j ACCEPT		## Proxy-Weiterleitungen
 
 #$FW -A OUTPUT -p tcp --dport 53 -d $DNS3 -j ACCEPT		## DNS Serverabfrage zulassen nur intern
 
