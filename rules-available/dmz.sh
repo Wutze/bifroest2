@@ -43,7 +43,8 @@ current_object_d[$count]="0.0.0.0/0"
 ## Diese Einträge sind ausschließlich für die Update- bzw. Installationsfunktionen der 
 ## einzelnen Virtuellen Maschinen gedacht! Anpassungen sind daher noch notwendig
 ## wie das Ziel beispielsweise.
-$FW -A $rulename -p tcp -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.110.70 -m multiport --dport 80,443 -j ACCEPT ## Update DBServer
+$FW -A $rulename -p tcp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53,80,443 -j ACCEPT ## DNS,HTTP/S
+$FW -A $rulename -p udp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53 -j ACCEPT ## DNS
 
 
 ## Webserver DMZ
@@ -59,4 +60,4 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.111 
 
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -d 172.16.16.71 -j ACCEPT		## gitlab2
-
+$FW -A $rulename -o $DEV_INTERN -i $DEV_DMZ1 -s 172.16.16.71 -j ACCEPT		## gitlab2
