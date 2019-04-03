@@ -31,7 +31,9 @@ $FW -A OUTPUT -o lo -j ACCEPT
 $FW -A OUTPUT -p icmp -j ACCEPT                                         # ping
 
 # Der Router muss auch selbst kommunizieren dürfen
-$FW -A OUTPUT -p tcp -o $DEV_DMZ1 -m multiport --dport 80,443 -j ACCEPT		## http, https -> Internet/Updates
+$FW -A OUTPUT -p tcp -o $DEV_DMZ1 -m multiport --dport 80,443 -j ACCEPT		## http, https -> Gitlab/Updates
+$FW -A OUTPUT -p tcp -o $DEV_EXTERN -m multiport --dport 80,443 -j ACCEPT		## http, https -> Internet/Updates
+
 $FW -A OUTPUT -p udp --dport 53 -d $DNS_INTERN1 -j ACCEPT		## DNS Serverabfrage zulassen nur intern
 $FW -A OUTPUT -o $DEV_INTERN -d $DNS_INTERN1 -p udp -m multiport --dport 67 -j ACCEPT	# DHCP
 $FW -A OUTPUT -o $DEV_DMZ1 -p udp -m multiport --dport 67 -j ACCEPT		# DHCP
