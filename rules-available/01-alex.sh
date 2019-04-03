@@ -47,6 +47,8 @@ $FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.61 -p udp -m multiport 
 $FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.61 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS TCP
 $FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.61 -p ICMP -j ACCEPT            ## ICMP
 
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -s 10.10.10.61 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## HTTP/S
+
 #$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -d $NET_DMZ1 -j ACCEPT            ## Alex PC2
 
 
