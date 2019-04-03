@@ -40,7 +40,7 @@ current_object_s[$count]="10.10.10.61"
 current_object_d[$count]="0.0.0.0/0"
 ########################################################
 
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## HTTP/S -> DMZ
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -j ACCEPT            ## -> DMZ
 
 $FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## HTTP/S
 $FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.61 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS UDP
