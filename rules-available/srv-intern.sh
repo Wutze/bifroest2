@@ -27,6 +27,8 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p udp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
 
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.15 -p udp -m multiport --dport 123 -j ACCEPT            ## NTP-Server
+
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.2 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## pc
 
 
