@@ -1,0 +1,1 @@
+../rules-available/samsung1.sh
