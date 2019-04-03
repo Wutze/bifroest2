@@ -17,9 +17,13 @@ $FW -N $rulename
 current_object_s[$count]="192.168.104.0/26"
 current_object_d[$count]="0.0.0.0/0"
 
-$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p tcp -m multiport --dport 22,80,443 -j ACCEPT            ## HHTP/S, SSH -> DMZ
-$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -p icmp -j ACCEPT            ## icmp
-
+# Dinge die innerhalb des Inranets umfassend erlaubt sind
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> DMZ1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p icmp -j ACCEPT		## icmp
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> LAN1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -p icmp -j ACCEPT		## icmp
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN2 -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> LAN2
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN2 -p icmp -j ACCEPT		## icmp
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
@@ -36,11 +40,12 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.2 -p tcp -m multipor
 
 
 ## für die Updates des Servers
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## isp
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## tserver
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.52 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## kleiner Fernseher
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## freimeuterer
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## tserver
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cryptpad
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.23 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cloud.home/update rss
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multiport --dport 80,443,993 -j ACCEPT          ## isp
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.52 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## kleiner Fernseher
 
 
 
