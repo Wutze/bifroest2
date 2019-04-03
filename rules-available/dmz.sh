@@ -43,13 +43,13 @@ current_object_d[$count]="0.0.0.0/0"
 ## Diese Einträge sind ausschließlich für die Update- bzw. Installationsfunktionen der 
 ## einzelnen Virtuellen Maschinen gedacht! Anpassungen sind daher noch notwendig
 ## wie das Ziel beispielsweise.
-$FW -A $rulename -p tcp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53,80,443 -j ACCEPT ## DNS,HTTP/S
-$FW -A $rulename -p udp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53 -j ACCEPT ## DNS
+#$FW -A $rulename -p tcp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53,80,443 -j ACCEPT ## DNS,HTTP/S
+#$FW -A $rulename -p udp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53 -j ACCEPT ## DNS
 
 
 ## Webserver DMZ
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.50  -j ACCEPT
-$FW -A $rulename -o $DEV_DMZ1 -i $DEV_INTERN -d 172.16.16.50 -s 192.168.104.0/24  -j ACCEPT
+$FW -A $rulename -o $DEV_DMZ1 -i $DEV_INTERN -s 172.16.16.50 -d 192.168.104.0/24  -j ACCEPT
 
 ## Telefonanlage DMZ
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57  -j ACCEPT
