@@ -46,7 +46,7 @@ $FW -A OUTPUT -p tcp -o $DEV_INTERN -m multiport --dport 80,3000 -j ACCEPT		## P
 ## Tor Netzwerk
 $FW -A OUTPUT -p tcp -o $DEV_EXTERN -m multiport --dport 9001 -j ACCEPT		## Tor
 $FW -A OUTPUT -p tcp -o $DEV_INTERN -m multiport --dport 6100 -j ACCEPT		## Tor
-$FW -A OUTPUT -o $DEV_EXTERN -j ACCEPT		## Tor
+#$FW -A OUTPUT -o $DEV_EXTERN -j ACCEPT		## Tor
 
 #$FW -A OUTPUT -p tcp --dport 53 -d $DNS3 -j ACCEPT		## DNS Serverabfrage zulassen nur intern
 
