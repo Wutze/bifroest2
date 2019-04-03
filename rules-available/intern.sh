@@ -47,6 +47,10 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.101 -p tcp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p udp -m multiport --dport 53 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.102 -p tcp -m multiport --dport 80,443 -j ACCEPT	## AlexPhone
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.102 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.102 -p tcp -m multiport --dport 53 -j ACCEPT		##
+
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p tcp -m multiport --dport 53 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.104 -p udp -m multiport --dport 5060 -j ACCEPT		##
 
