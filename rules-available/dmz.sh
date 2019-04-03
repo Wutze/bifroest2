@@ -46,6 +46,7 @@ current_object_d[$count]="0.0.0.0/0"
 #$FW -A $rulename -p tcp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53,80,443 -j ACCEPT ## DNS,HTTP/S
 #$FW -A $rulename -p udp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53 -j ACCEPT ## DNS
 
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT		# NTP fürs Netz zulassen nach ntp.home
 
 ## Webserver DMZ
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.50 -j ACCEPT
