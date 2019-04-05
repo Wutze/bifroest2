@@ -55,7 +55,8 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.50 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.50 -j ACCEPT
 
 ## Telefonanlage DMZ
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57 -p udp -m multiport --dport 5060 -j ACCEPT		# SIP Telekom
+#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57 -p udp -m multiport --dport 5060 -j ACCEPT		# SIP Telekom
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57 -j ACCEPT		# SIP Telekom
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.11  -j ACCEPT		# DNS
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.13  -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.2  -j ACCEPT		# PC Webconsole
