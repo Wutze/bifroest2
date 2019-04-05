@@ -11,6 +11,17 @@
 #
 # Twitter -> @HuWutze
 # Repo: home
+
+### BEGIN INIT INFO
+# Provides: microwall
+# Required-Start: $remote_fs $network
+# Required-Stop: $remote_fs $network
+# Default-Start: 2 3 4 5
+# Default-Stop: 0 1 6
+# Short-Description: Firewall Script
+# Description: microwall - Firewallscript mit Spass
+### END INIT INFO
+
 cd /opt/firewall
 
 ## Debug your Script
