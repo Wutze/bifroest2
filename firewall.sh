@@ -11,7 +11,7 @@
 #
 # Twitter -> @HuWutze
 # Repo: home
-#cd /opt/firewall
+cd /opt/firewall
 
 ## Debug your Script
 ## Start this Script with: DEBUG=1 ./firewall.sh [Options]
