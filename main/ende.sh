@@ -68,4 +68,4 @@ $FW -A FORWARD $LOG_LIMITER -j LOG --log-prefix "[FW] DENY-FWD-ACCESS "
 echo "1" >  /proc/sys/net/ipv4/ip_forward
 
 ## Statusmeldung nach /var/log/syslog
-echo "Firewall online - Status="$DEFAULT_STATUS" Logging="$LOGFW"" | logger -i -t [FW]
+echo "Firewall online - Status="$DEFAULT_STATUS" Logging="$DEBUG_FW"" | logger -i -t [FW]
