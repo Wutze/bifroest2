@@ -57,6 +57,7 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.103 -p udp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.103 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p tcp -m multiport --dport 53 -j ACCEPT		##
-$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.104 -p udp -m multiport --dport 5060 -j ACCEPT		##
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.104 -p udp -m multiport --dport 5060 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.104 -d 172.16.16.57 -j ACCEPT		##
 
 ########################################################
