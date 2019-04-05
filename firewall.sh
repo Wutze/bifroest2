@@ -32,7 +32,7 @@ test -z "$DEBUG" || set -x
 ### Start Firewall!
 NAME="Firewall"
 PIDFILE=/var/run/$NAME.pid
-LOGFW=1
+#LOGFW=1
 
 # many thanks to the pi-hole project for the next 5 color-lines
 # print status, run in color
