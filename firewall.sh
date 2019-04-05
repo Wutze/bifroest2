@@ -12,6 +12,7 @@
 # Twitter -> @HuWutze
 # Repo: home
 
+#LSB tags
 ### BEGIN INIT INFO
 # Provides: microwall
 # Required-Start: $remote_fs $network
@@ -19,7 +20,7 @@
 # Default-Start: 2 3 4 5
 # Default-Stop: 0 1 6
 # Short-Description: Firewall Script
-# Description: microwall - Firewallscript mit Spass
+# Description: microwall - extended and modular firewallscript for iptables 
 ### END INIT INFO
 
 cd /opt/firewall
