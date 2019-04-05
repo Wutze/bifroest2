@@ -60,4 +60,13 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p tcp -m mult
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.104 -p udp -m multiport --dport 5060 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.104 -d 172.16.16.57 -j ACCEPT		##
 
+
+####### VPN Zugriffe
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.108 -j ACCEPT		## VPN-Server
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.108 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -s 192.168.104.108 -j ACCEPT		##
+$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.108	##
+$FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 1194 -j DNAT --to 192.168.104.108	##
+$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.108 -j ACCEPT
+
 ########################################################
