@@ -33,9 +33,9 @@ $FW -N $rulename
 ## "current_object_d" kann jedoch leer bleiben.
 ######
 ## Source Host or Net
-#current_object_s[$count]="10.10.10.0/24"
+current_object_s[$count]="192.168.104.108"
 ## Destination Host or Net
-#current_object_d[$count]="0.0.0.0/0"
+current_object_d[$count]="0.0.0.0/0"
 ########################################################
 
 ####### VPN Zugriffe
