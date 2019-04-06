@@ -35,8 +35,8 @@ $FW -A OUTPUT -p tcp -o $DEV_DMZ1 -m multiport --dport 80,443 -j ACCEPT		## http
 $FW -A OUTPUT -p tcp -o $DEV_EXTERN -m multiport --dport 80,443 -j ACCEPT		## http, https -> Internet/Updates
 
 $FW -A OUTPUT -p udp --dport 53 -d $DNS_INTERN1 -j ACCEPT		## DNS Serverabfrage zulassen nur intern
-$FW -A OUTPUT -o $DEV_INTERN -d $DNS_INTERN1 -p udp -m multiport --dport 67,68 -j ACCEPT	# DHCP
-#$FW -A OUTPUT -o $DEV_DMZ1 -p udp -m multiport --dport 67,68 -j ACCEPT		# DHCP
+$FW -A OUTPUT -o $DEV_INTERN -d $DNS_INTERN1 -p udp -m multiport --dport 67 -j ACCEPT	# DHCP
+$FW -A OUTPUT -o $DEV_DMZ1 -p udp -m multiport --dport 67 -j ACCEPT		# DHCP
 $FW -A OUTPUT -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT	# NTP
 
 # Spezialfall proxy_pass mit Nginx und Zugriff auf Webserver in der DMZ
@@ -52,6 +52,7 @@ $FW -A OUTPUT -p tcp -o $DEV_INTERN -m multiport --dport 6100 -j ACCEPT		## Tor
 
 #$FW -A OUTPUT -p tcp --dport 2003 -d 192.168.104.111 -j ACCEPT		## Collectd -> Ziel: db.home
 
+## DHCP macht Probleme, warum? Keine Ahnung für den Moment
 #$FW -A OUTPUT -p udp -o $DEV_INTERN -m multiport --dport 67,68 -j ACCEPT
 #$FW -A OUTPUT -p udp -o $DEV_DMZ1 -m multiport --dport 67,68 -j ACCEPT
 #$FW -A OUTPUT -p udp -o $DEV_LAN1 -m multiport --dport 67,68 -j ACCEPT
