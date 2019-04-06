@@ -19,7 +19,9 @@ current_object_d[$count]="0.0.0.0/0"
 
 # Dinge die innerhalb des Inranets umfassend erlaubt sind
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> DMZ1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -j ACCEPT	## HHTP/S, SSH -> DMZ1
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p icmp -j ACCEPT		## icmp
+
 $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> LAN1
 $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -p icmp -j ACCEPT		## icmp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN2 -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> LAN2
