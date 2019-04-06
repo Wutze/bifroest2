@@ -71,5 +71,4 @@ $FW -A $rulename -o $DEV_INTERN -i $DEV_DMZ1 -s 172.16.16.71 -j ACCEPT		## gitla
 ## Leaks DMZ
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.23 -p tcp -m multiport --dport 80,443  -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.23 -j ACCEPT
-$FW -A $rulename -o $DEV_DMZ1 -i $DEV_INTERN -d 172.16.16.23 -j ACCEPT
-#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.50 -j ACCEPT
+
