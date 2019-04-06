@@ -48,6 +48,12 @@ current_object_d[$count]="0.0.0.0/0"
 
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT		# NTP fürs Netz zulassen nach ntp.home
 
+## Torserver Test
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.22 -j ACCEPT		## tor
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.22 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.22 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.22 -j ACCEPT
+
 ## Webserver DMZ
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.50 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.50 -j ACCEPT
