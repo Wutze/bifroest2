@@ -51,5 +51,8 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multi
 ## VPN
 $FW -A $rulename -i $DEV_INTERN -d $NET_VPN0 -j ACCEPT		# VPN
 
+## Route in die DMZ
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p udp -j ACCEPT		## udp
+
 
 ########################################################
