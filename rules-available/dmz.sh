@@ -73,3 +73,5 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.23 -p tcp -m multiport
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.23 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.75 -p tcp -m multiport --dport 80,443  -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.75 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.76 -p tcp -m multiport --dport 80,443  -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.76 -j ACCEPT
