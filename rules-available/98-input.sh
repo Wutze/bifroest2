@@ -47,7 +47,7 @@ $FW -A INPUT -s $NET_VPN0 -j ACCEPT
 #$FW -A INPUT -s 0.0.0.0 -d $DNS_INTERN1 -p udp -m multiport --dport 67,68 -j ACCEPT
 
 
-$FW -A INPUT -s 0.0.0.0 -d 255.255.255.255 -j ACCEPT
+#$FW -A INPUT -s 0.0.0.0 -d 255.255.255.255 -j ACCEPT
 
 
 # Webserver erlauben
