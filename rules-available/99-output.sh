@@ -35,8 +35,8 @@ $FW -A OUTPUT -p tcp -o $DEV_DMZ1 -m multiport --dport 80,443 -j ACCEPT		## http
 $FW -A OUTPUT -p tcp -o $DEV_EXTERN -m multiport --dport 80,443 -j ACCEPT		## http, https -> Internet/Updates
 
 $FW -A OUTPUT -p udp --dport 53 -d $DNS_INTERN1 -j ACCEPT		## DNS Serverabfrage zulassen nur intern
-$FW -A OUTPUT -o $DEV_INTERN -d $DNS_INTERN1 -p udp -m multiport --dport 67 -j ACCEPT	# DHCP
-$FW -A OUTPUT -o $DEV_DMZ1 -p udp -m multiport --dport 67 -j ACCEPT		# DHCP
+$FW -A OUTPUT -o $DEV_INTERN -d $DNS_INTERN1 -p udp -m multiport --dport 67,68 -j ACCEPT	# DHCP
+$FW -A OUTPUT -o $DEV_DMZ1 -p udp -m multiport --dport 67,68 -j ACCEPT		# DHCP
 $FW -A OUTPUT -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT	# NTP
 
 # Spezialfall proxy_pass mit Nginx und Zugriff auf Webserver in der DMZ
