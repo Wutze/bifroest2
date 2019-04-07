@@ -35,8 +35,8 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p udp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.15 -p udp -m multiport --dport 123 -j ACCEPT            ## NTP-Server
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.2 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## pc
-$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.2 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## pc
-
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.2 -p tcp -m multiport --dport 22,80,443,8082 -j ACCEPT          ## pc
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.2 -j ACCEPT          ## pc
 
 
 ## für die Updates des Servers
@@ -52,7 +52,7 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multi
 $FW -A $rulename -i $DEV_INTERN -d $NET_VPN0 -j ACCEPT		# VPN
 
 ## Route in die DMZ
-$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p udp -j ACCEPT		## udp
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -d 172.16.16.0/24 -j ACCEPT		## udp
 
 
 ########################################################
