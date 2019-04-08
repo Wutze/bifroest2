@@ -51,7 +51,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -p udp -m multiport --dport 123 -j 
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -d 192.168.104.11 -j ACCEPT
 
 ## Webserver DMZ
-#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.50 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.50 -p tcp -m multiport --dport 80,443 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.50 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.50 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.50 -j ACCEPT
