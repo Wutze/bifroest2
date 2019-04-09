@@ -41,7 +41,7 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.2 -j ACCEPT         
 
 ## für die Updates des Servers
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## freimeuterer
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.16 -p tcp -m multiport --dport 80,143,443,993 -j ACCEPT          ## pgp.home
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.16 -p tcp -m multiport --dport 80,143,443,587,993 -j ACCEPT          ## pgp.home
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## tserver
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cryptpad
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.23 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cloud.home/update rss
