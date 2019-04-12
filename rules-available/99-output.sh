@@ -22,7 +22,7 @@
 # Der Router soll eigentlich nur Pakete transportieren (FORWARD).
 # Ausnahmen sind unter Umständen eingehende (Input) Anfragen
 # nach Ping, die er auch beantworten darf (Output).
-# Wichtig! Die Firewall blockiert auch die Kommunikation mich sich selbst,
+# Wichtig! Die Firewall blockiert auch die Kommunikation mit sich selbst,
 # also localhost und muss demnach ebenfalls angegeben werden!
 
 ## Allen lokalen Diensten erlauben irgend wo hin zu gehen (Updates z.B.)
