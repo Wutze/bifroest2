@@ -44,8 +44,8 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.100 -p tcp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.100 -p udp -m multiport --dport 53 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.100 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.101 -p tcp -m multiport --dport 80,443 -j ACCEPT	## MicroPhone
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.101 -p tcp -m multiport --dport 80,443,8080 -j ACCEPT	## MicroPhone
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p udp -m multiport --dport 53,443 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.102 -p tcp -m multiport --dport 80,443 -j ACCEPT	## AlexPhone
