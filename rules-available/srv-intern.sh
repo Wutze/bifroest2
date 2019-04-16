@@ -56,5 +56,7 @@ $FW -A $rulename -i $DEV_INTERN -d $NET_VPN0 -j ACCEPT		# VPN
 ## Route in die DMZ
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -d 172.16.16.0/24 -j ACCEPT		## udp
 
+## Route ins LAN1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -s 192.168.104.11 -j ACCEPT		##
 
 ########################################################
