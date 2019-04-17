@@ -67,8 +67,8 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.2  -
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.104 -j ACCEPT		# Telefon
 
 
-$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -d 172.16.16.71 -j ACCEPT		## gitlab2
-$FW -A $rulename -o $DEV_INTERN -i $DEV_DMZ1 -s 172.16.16.71 -j ACCEPT		## gitlab2
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -d 172.16.16.25 -j ACCEPT		## gitlab2
+$FW -A $rulename -o $DEV_INTERN -i $DEV_DMZ1 -s 172.16.16.25 -j ACCEPT		## gitlab2
 
 ## Leaks DMZ
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.23 -j ACCEPT
