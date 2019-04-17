@@ -49,3 +49,10 @@ $FW -A $rulename -o $DEV_EXTERN -s $NET_VPN0 -j ACCEPT		##
 $FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.108	##
 $FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 1194 -j DNAT --to 192.168.104.108	##
 $FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.108 -j ACCEPT
+
+## das sollte Tor aktivieren, theoretisch
+$FW -t nat -I PREROUTING -s 10.8.0.6 -j DNAT --to 172.16.16.23:9050
+
+
+
+
