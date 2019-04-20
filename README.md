@@ -30,7 +30,7 @@ DEFAULT_STATUS="DROP"
 
 ## Schnittstellen definieren 
 DEV_INTERN="eth1" 
-DEV_EXTERN="eth0" 
+DEV_EXTERN="ppp0" 
 DEV_DMZ1="eth3" 
 DEV_LAN1="eth0" 
 DEV_LAN2="eth2" 
@@ -52,3 +52,40 @@ Auch die im weiteren angegebenen Netzwerke, Ports usw. sind oft nur dann von Int
 Der Einfachheit halber wird das Firewallscript mit jedem Funktionsaufruf vollständig gelöscht und neu aufgebaut. Falls jemand die Zugriffe auf diverse Regeln, z.B. mit collectd, loggen möchte, das wird nicht ohne weiteres funktionieren.
 
 Weitere Funktionen sind derzeit in Arbeit.
+
+# Anlegen der Regeln
+## Default Rulesets
+
+Die Default Regelsets sind ``` 98-input.sh ``` und  ``` 99-output.sh ```. Die Ziffern vor den Dateinamen sind notwendig und werden in genau dieser Reihenfolge abgearbeitet. Es sollte keine Datei mit Nummern oberhalb 98 angelegt werden. Es sei den Du weißt genau was Du tust. Außerdem werden diese beiden Regelsets direkt in die Firewall eingetragen, da sie für nur für OUTPUT und INPUT auf dem Router stehen. Alle weiteren Regeln definieren die anderen Dateien, die den Zugriff der Netzwerk-Clients regeln.
+
+Die hier mitgelieferte input.sh lässt jegliche Kommunikation aus den internen Netzwerken mit dem Router zu. Du musst sie also so anpassen, dass nur die Kommunikation erlaubt ist, die tatsächlich erlaubt sein soll. Denn denke daran, die meisten Hackerangriffe passieren meist aus dem internen Netzwerk!
+
+Die output.sh ist hier schon etwas feiner justiert. Sie definiert, wohin der Router Antworten liefern bzw. welche Kommunikation er selbst aufbauen darf.
+
+Damit sollten die Regeln für den Router klar sein.
+
+## Network-Rulesets
+
+Es sind einige Beispiel-Regelsets unter "rules-available/" enthalten. Jedes zeigt verschiedene Variationen und sollte daher aus sich heraus selbsterklärend sein.
+
+# Debugging
+
+Es gibt zwei verschiedene Debugging Lösungen.
+
+1. Debug der Regelsets
+2. Debug des Firewall-Scripts
+
+## Debug Rulesets
+
+Steuern lässt sich das Debugging der Regelsets in der firewall.conf. Die Variable ``` DEBUG_FW=1 ``` schaltet das Debugging ein und zeigt jeden Regelfall an, der nicht den Bedingungen entspricht die Du gesetzt hast. Hast Du das Debugging Standardmaäßig ausgeschaltet, was sinnvoll ist da sonst das syslog-File sehr voll werden kann, kannst Du mit ``` /opt/firewall/firewall debug 1 ``` das Logging einschalten, mit "0" dann natürlich wieder ausschalten.
+
+## Script-Debug
+
+Mit ``` DEBUG=1 /opt/firewall/firewall [Options] ``` wird das Debugging des Scriptes eingeschaltet. Hier kannst Du mögliche (Schreib-) Fehler in Deinen Regelsets erkennen.
+
+
+
+
+
+
+
