@@ -66,7 +66,7 @@ Damit sollten die Regeln für den Router klar sein.
 
 ## Network-Rulesets
 
-Es sind einige Beispiel-Regelsets unter "rules-available/" enthalten. Jedes zeigt verschiedene Variationen und sollte daher aus sich heraus selbsterklärend sein.
+Es sind einige Beispiel-Regelsets unter ``` rules-available/ ``` enthalten. Jedes zeigt verschiedene Variationen und sollte daher aus sich heraus selbsterklärend sein.
 
 # Debugging
 
@@ -83,7 +83,11 @@ Steuern lässt sich das Debugging der Regelsets in der firewall.conf. Die Variab
 
 Mit ``` DEBUG=1 /opt/firewall/firewall [Options] ``` wird das Debugging des Scriptes eingeschaltet. Hier kannst Du mögliche (Schreib-) Fehler in Deinen Regelsets erkennen.
 
+# Regeln einschalten
 
+Die Links _müssen_ die Endung ``` sh ``` besitzen, da sie sonst nicht automatisch eingelesen und aktiviert werden!
+
+``` ln -s /opt/firewall/rules-available/ [ Dateiname.sh ] /opt/firewall/rules-enable/ [dateiname.sh] ```
 
 
 
