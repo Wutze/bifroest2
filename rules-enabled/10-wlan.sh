@@ -1,1 +1,1 @@
-/home/micro/entwicklung/firewall/rules-available/wlan.sh
+../rules-available/wlan.sh
