@@ -44,6 +44,7 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.2 -j ACCEPT         
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.15 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## proxmox updates
 
 ## für die Updates des Servers
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## midgard.home
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.13 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## db.home
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## freimeuterer
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.16 -p tcp -m multiport --dport 80,143,443,587,993 -j ACCEPT          ## pgp.home
