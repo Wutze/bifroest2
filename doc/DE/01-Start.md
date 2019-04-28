@@ -18,7 +18,7 @@ Eine neue Datei beliebigen Namens mit folgendem Inhalt im Verzeichnis ``` rules-
 # only IPv4
 # Your private Description
 
-rulename="KIDS"
+rulename="TEST"
 count=$(( $count + 1 ))
 forwardrule[$count]="$rulename"
 $FW -N $rulename
@@ -28,7 +28,11 @@ current_object_d[$count]=""
 
 Bitte dabei beachten, dass der Wert ``` rulename ``` eindeutig ist und nicht doppelt in Deiner Firewallkonfiguration vorkommt. Sonst wird die Firewall nicht so funktionieren wie Du das möchtest.
 
-Ist die Datei gespeichert wechselst Du in das Verzeichnis ``` rules-enabled ```. Dort legst Du dann einen symbolischen Link mit ``` ln -s ../rules-available/ [dateiname.sh] 20-dateiname.sh ``` an. * Wichtig! *: Der Link benötigt die Endung *.sh, da die Datei sonst  nicht eingelesen wird!
+Ist die Datei gespeichert wechselst Du in das Verzeichnis ``` rules-enabled ```. Dort legst Du dann einen symbolischen Link mit ``` ln -s ../rules-available/ [dateiname.sh] 20-dateiname.sh ``` an.
+
+**Wichtig!**: Der Link benötigt die Endung *.sh, da die Datei sonst nicht eingelesen/aktiviert wird!
+
+Nach dem Neustart der Firewall ist das Regelset, welches hier mit dem Namen TEST angegeben ist, aktiviert, hat jedoch keinerlei Funktionen.
 
 
 
