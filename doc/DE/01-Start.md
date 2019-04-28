@@ -123,6 +123,71 @@ current_object_d[$count]=""
 
 Wer noch etwas genauer sein möchte und spezielle Bereiche im Netzwerk definieren will, der kann das mit dem Netzwerkrechner von Heise.de erledigen. https://www.heise.de/netze/tools/netzwerkrechner/
 
+## Die Regeln erstellen
+
+Jede Firewall sollte standadrdmäßig so eingestellt sein, dass sie jede nicht explizit erlaubte Kommunikation blockiert. Diese Einstellung kannst Du kontrollieren in der firewall.conf. Diese Variable definiert den Default-Status Deiner Firewall: ``` DEFAULT_STATUS="DROP" ```
+
+Gehen wir davon aus, Deine Firewall soll auf dem Internetrouter installiert werden und die Kommunikation Deiner Netzwerkgeräte zu Hause mit dem Internet regeln. Die IP-Adressen beziehen die Geräte von einem DHCP-Server innerhalb Deines Netzwerkes, der IP-Adressbereich ist 192.168.104.0/24, was 253 (*1) zur Verfügung stehenden IP-Adressen entspricht mit der Subnetmask 255.255.255.0.
+
+(*1) Eine IP-Adresse wurde schon abgezogen, da diese der Router besitzt als feste IP)
+
+### Vorübrlegungen
+
+Du hast *n* verschiedene Clients mit den folgenden IP-Adressen:
+
+* 192.168.100.1 (Router)
+* 192.168.100.5 (Mobiltelefon A)
+* 192.168.100.7 (Fernseher)
+* 192.168.100.8 (Notebook)
+* 192.168.100.9 (Tablet)
+* 192.168.100.10 (Mobiltelefon B)
+* 192.168.100.12 (Computer)
+* 192.168.100.14 (Smart-Home)
+
+Zuerst muss Du in Erfahrung bringen, welche Kommunikation welches Gerät wirklich dringend benötigt. Denn nicht jede Kommunikation ist erwünscht. Nicht zuletzt kannst Du damit die Geräte innerhalb Deines Netzwerkes so auch zum nutzen Deiner eigenen Dienste zwingen.
+
+#### Immer benötigte Ports/TCP:
+
+* 80 HTTP
+* 443 HTTPS
+
+Diese Ports sollten eigentlich für jedes Gerät, welches immer einen Internetzugriff benötigt, freigeschaltet werden. Nur das Tablet und die Smart-Home Anlage, sollen nicht ins Internet zugreifen dürfen dürfen. Du willst  ja zum einen weder überwacht werden noch sollen die Geräte unerlaubt nach Hause telefonieren.
+
+#### Zusätzlich benötigte Ports/TCP
+Eine Liste der standardisierten Ports findest Du hier: https://de.wikipedia.org/wiki/Liste_der_standardisierten_Ports
+
+Mailserverzugriffe: (Bitte informiere Dich dazu bei deinem Mailserver-Provider, welche Ports tatsächlich benötigt werden)
+
+* 25 (SMTP)
+* 110 (POP3)
+* 143 (IMAP)
+* 465 (SSL SMTP)
+* 587 (TLS SMTP)
+* 993 (SSL IMAP)
+* 995 (SSL POP3)
+
+Zusätzliche Ports/TCP
+
+* 53 (DNS)*
+* 5060 (VoIP)
+
+Zusätzliche Ports/UDP
+
+* 53 (DNS)*
+* 123 (NTP)*
+* 5060 (VoIP)
+
+Eigentlich ist es nicht notwendig weitere Ports in seinen Freigeben zu berücksichtigen. Berücksichtigen solltest Du in jedem Fall die mit * gekennzeichneten Ports. Provider nutzen gern die anfallenden Logfiles der Server, um Rückschlüsse auf die Internetnutzung und die Anzahl der Geräte im Netzwerk zu erhalten. Du solltest Dir hier Gedanken machen, ob nicht zumindest DNS-Abfragen nur an den internen Router erlaubt sein sollten. Leider haben die wenigsten Router einen NTP-Server, so dass man die Zeitsynchronisation darüber nutzen kann.
+
+
+
+
+
+
+
+
+
+
 
 
 
