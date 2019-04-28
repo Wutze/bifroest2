@@ -198,6 +198,8 @@ Beide Schnittstellen sollten in der firewall.conf auf DEV_EXTERN (ppp0) und DEV_
 * ``` -j ```
 * ``` ACCEPT ``` -> Diese Regel darf
 
+Zusammengesetzt sieht die Regel dann so aus:
+
 ``` $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -j ACCEPT  ## nach Intern darf kommuniziert werden ```
 
 
