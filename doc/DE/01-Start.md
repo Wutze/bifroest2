@@ -202,6 +202,40 @@ Zusammengesetzt sieht die Regel dann so aus:
 
 ``` $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -j ACCEPT  ## nach Intern darf kommuniziert werden ```
 
+## HTTP und HTTPS erlauben
+
+* ``` $FW ``` -> Variable mit dem Programmnamen ``` iptables ```
+* ``` -A ```
+* ``` $rulename ``` -> Variable mit dem im Script vergebenen Namen der Firewall-Regel, damit die Regel auch dahin gesetzt wird, wo sie sein soll
+* ``` -i ``` -> Input-Device (Netzwerkschnittstelle
+* ``` $DEV_INTERN ``` -> die aus der firewall.conf bezogene Eintrag zur internen Netzwerkschnittstelle
+* ``` -o ``` -> Output-Device (Netzwerkschnittstelle)
+* ``` $DEV_EXTERN ``` -> die aus der firewall.conf bezogene Eintrag zur externen Netzwerkschnittstelle
+
+Bis hier hin dürfte jetzt jedes einzelne Netzwerkgerät in das Internet. Genau das wollen wir unterbinden und steuern, weswegen es weitere EInträge benötigt:
+
+* ``` -s ``` -> Netzwerksource als IP-Adresse des Clients
+* ``` 192.168.100.8 ``` -> die IP-Adresse des Clients, dem diese Regel explizit zugeordnet wird
+
+Mit diesem Eintrag dürfte nun das Notebook uneingeschränkt mit dem Internet kommunizieren, alle anderen Geräte nicht. Jedoch wollen wir nicht jede Kommunikation zulassen, weswegen noch folgende Einträge wichtig sind.
+
+* ``` -p tcp ``` -> Protokoll TCP
+
+Ab hier wären jetzt alle Pakete außer TCP gesperrt. Das genügt aber noch nicht.
+
+* ``` -m multiport ``` -> wir möchten mehrere TCP-Ports angeben
+* ``` --dport ``` -> Destination-Port, also das Ziel, welches erreicht werden soll
+* ``` 80,443 ``` -> die Ports für HTTP und HTTPS
+
+Abschließen der Regel
+
+* ``` -j ```
+* ``` ACCEPT ``` -> Diese Regel darf
+
+Zusamengesetzt sieht die Regel nun so aus:
+
+``` $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.100.8 -p tcp -m multiport --dport 80,443 -j ACCEPT  ## Das Notebook darf ins Internet ```
+
 
 
 
