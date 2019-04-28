@@ -188,15 +188,15 @@ Der Aufbau einer neuen Firewallregel ist denkbar einfach. Es gibt zwei verschied
 
 Beide Schnittstellen sollten in der firewall.conf auf DEV_EXTERN (ppp0) und DEV_INTERN (eth0) definiert sein.
 
-``` $FW ``` -> Variable mit dem Programmnamen ``` iptables ```
-``` -A ```
-``` $rulename ``` -> Variable mit dem im Script vergebenen Namen der Firewall-Regel, damit die Regel auch dahin gesetzt wird, wo sie sein soll
-``` -i ``` -> Input-Device (Netzwerkschnittstelle
-``` $DEV_INTERN ``` -> die aus der firewall.conf bezogene Eintrag zur internen Netzwerkschnittstelle
-``` -o ``` -> Output-Device (Netzwerkschnittstelle)
-``` $DEV_INTERN ``` -> die aus der firewall.conf bezogene Eintrag zur internen Netzwerkschnittstelle
-``` -j ```
-``` ACCEPT ``` -> Diese Regel darf
+* ``` $FW ``` -> Variable mit dem Programmnamen ``` iptables ```
+* ``` -A ```
+* ``` $rulename ``` -> Variable mit dem im Script vergebenen Namen der Firewall-Regel, damit die Regel auch dahin gesetzt wird, wo sie sein soll
+* ``` -i ``` -> Input-Device (Netzwerkschnittstelle
+* ``` $DEV_INTERN ``` -> die aus der firewall.conf bezogene Eintrag zur internen Netzwerkschnittstelle
+* ``` -o ``` -> Output-Device (Netzwerkschnittstelle)
+* ``` $DEV_INTERN ``` -> die aus der firewall.conf bezogene Eintrag zur internen Netzwerkschnittstelle
+* ``` -j ```
+* ``` ACCEPT ``` -> Diese Regel darf
 
 ``` $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -j ACCEPT  ## nach Intern darf kommuniziert werden ```
 
