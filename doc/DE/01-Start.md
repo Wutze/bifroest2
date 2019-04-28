@@ -1,6 +1,10 @@
 # Dokumentation zum Firewallscript
 
-Du hast zwei verschiedene Möglichkeiten Deine Firewall aufzubauen.
+**Diese Firewall und Dokumentation, aufbauend auf iptables, sollte auch für blutige Anfänger geeignet sein. Die Dokumentation habe ich nach besten Wissen geschrieben und so ausführlich wie möglich. Diese Schritt für Schritt Anleitung wurde genau so von mir getestet.**
+
+Viel Spaß
+
+**Du hast zwei verschiedene Möglichkeiten Deine Firewall aufzubauen.**
 
 1. Netzwerk bezogene Konfiguration
 2. Host bezogene Konfiguration
@@ -9,7 +13,9 @@ Du kannst unter bestimmten Voraussetzungen beide Varianten miteinander kombinier
 
 # Ein neues Regelset erstellen
 
-Eine neue Datei beliebigen Namens mit folgendem Inhalt im Verzeichnis ``` rules-available ``` anlegen:
+Wenn Du das erste Mal mit Firewallregeln experimentierst, dann gehe Schritt für Schritt, wie in dieser Dokumentation beschrieben, vor. Das bewahrt Dich vor Fehlern, welche durch falsche Daten in den Scripten zu fatalen Folgen führen können.
+
+Eine neue Datei beliebigen Namens mit folgendem Inhalt (ohne eigene Ergänzungen) im Verzeichnis ``` rules-available ``` anlegen:
 
 ```
 #!/usr/bin/env bash
@@ -33,12 +39,17 @@ Ist die Datei gespeichert wechselst Du in das Verzeichnis ``` rules-enabled ```.
 **Wichtig!**: Der Link benötigt die Endung *.sh, da die Datei sonst nicht eingelesen/aktiviert wird!
 
 Nach dem Neustart der Firewall ist das Regelset, welches hier mit dem Namen TEST angegeben ist, aktiviert, hat jedoch keinerlei Funktionen.
+Mit ``` iptables -nvL -t filter ``` kannst Du nun überprüfen, welche Einträge in der Firewall gemacht worden sind. Das Regelset "Test" sollte wie folgt aussehen:
 
+```
+Chain TEST (2 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+    0     0 LOG        all  --  *      *       0.0.0.0/0            0.0.0.0/0            LOG flags 0 level 4 prefix "[FW] DENY-TEST "
+    0     0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0        
+```
 
-
-
-
-
+Du siehst nun zwei Angaben **source** und **destination**, die jeweils mit 0.0.0.0/0 angegeben sind. Alle Einträge die zu dieser Regel gesetzt würden, erlauben damit den Zugriff nach überall hin. Eingehend wie Ausgehend. Das ist nun genau das was Du ganz sicher nicht möchtest.
 
 
 
