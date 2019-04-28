@@ -103,8 +103,25 @@ Chain FORWARD (policy DROP 0 packets, 0 bytes)
     0     0 TEST       all  --  *      *       0.0.0.0/0            192.168.100.10       state RELATED,ESTABLISHED
 ```
 
+### Beispiel
+Der zu erstellende Inhalt der Datei würde zur Netzwerkweiten Konfiguration so aussehen:
 
-https://www.heise.de/netze/tools/netzwerkrechner/
+```
+#!/usr/bin/env bash
+#
+# Simple Firewall-Script with iptables
+# only IPv4
+# Your private Description
+
+rulename="TEST"
+count=$(( $count + 1 ))
+forwardrule[$count]="$rulename"
+$FW -N $rulename
+current_object_s[$count]="192.168.100.0/24"
+current_object_d[$count]=""
+```
+
+Wer noch etwas genauer sein möchte und spezielle Bereiche im Netzwerk definieren will, der kann das mit dem Netzwerkrechner von Heise.de erledigen. https://www.heise.de/netze/tools/netzwerkrechner/
 
 
 
