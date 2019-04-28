@@ -49,7 +49,36 @@ Chain TEST (2 references)
     0     0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0        
 ```
 
-Du siehst nun zwei Angaben **source** und **destination**, die jeweils mit 0.0.0.0/0 angegeben sind. Alle Einträge die zu dieser Regel gesetzt würden, erlauben damit den Zugriff nach überall hin. Eingehend wie Ausgehend. Das ist nun genau das was Du ganz sicher nicht möchtest.
+Du siehst nun zwei Angaben **source** und **destination**, die jeweils mit 0.0.0.0/0 angegeben sind. Alle Einträge die zu dieser Regel gesetzt würden, erlauben damit den Zugriff nach überall hin. Eingehend wie Ausgehend. Das ist nun genau das was Du ganz sicher nicht möchtest. Das gleiche gilt für die beiden Einträge unter **in** und **out**, welches die betreffenden Schnittstellen definieren würde.
+
+An dieser Stelle musst Du Dich endgültig entscheiden, ob Du eine Netzwerkkonfiguration oder Hostkonfiguration einrichten möchtest.
+
+## Netzwerkweite Konfiguration
+
+Unterscheiden musst Du nun, ob Du mehrere interne IP-Netzwerke benutzt oder ob es nur ein IP-Netzwerk ist.
+
+Um eine Netzwerkweite Konfiguration zu  erhalten, in der dann alle weiteren Einträge zu jedem einzelnen Gerät innerhalb des eigenen Netzwerkes gemacht werden müssen, bedarf eines Eintrages in der ``` current_object_s[$count]="" ```. Diese Variable definiert die Herkunft (Source) des IP-Netzes, welches Du benutzt. Der Eintrag würde dann 254 benutzbare IP-Adressen umfassen, was einer Standard-Konfiguration der üblichen Netzwerke entspräche.
+
+``` current_object_s[$count]="192.168.100.0/24" ```
+
+Du kannst allerdings auch diesen Wert frei lassen, so dass die Firewall dann automatisch 0.0.0.0/0 eintragen würde. Nur so überlässt Du die Konfiguration in gewisser Weise dem Zufall. Es ist Deine Entscheidung, wie genau Du Deine Firewall einstellen und unter Kontrolle haben möchtest.
+
+Die Variable ``` current_object_d[$count]="" ``` (Destination/Ziel) kann meist leer bleiben, sie wird immer mit 0.0.0.0/0, so man das Netzwerk (Source) in jede erlaubte und selbst definierte Richtung kommunizieren lassen möchte. Das wäre die Grundeinstellung, da die meisten eher selten, mehrere verschiedene interne IP-Netze in Benutzung haben werden. Zudem würden viele IP-Adressen im Internet nicht erreichbar gemacht. Hier solltest Du schon genau wissen was Du tust, da sonst Verbindungen ins Internet abgelehnt werden.
+
+
+
+
+
+
+
+
+https://www.heise.de/netze/tools/netzwerkrechner/
+
+
+
+
+
+
 
 
 
