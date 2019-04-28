@@ -151,7 +151,7 @@ Zuerst muss Du in Erfahrung bringen, welche Kommunikation welches Gerät wirklic
 * 80 HTTP
 * 443 HTTPS
 
-Diese Ports sollten eigentlich für jedes Gerät, welches immer einen Internetzugriff benötigt, freigeschaltet werden. Nur das Tablet und die Smart-Home Anlage, sollen nicht ins Internet zugreifen dürfen dürfen. Du willst  ja zum einen weder überwacht werden noch sollen die Geräte unerlaubt nach Hause telefonieren.
+Diese Ports sollten eigentlich für jedes Gerät, welches immer einen Internetzugriff benötigt, freigeschaltet werden. Nur die Smart-Home Anlage und das Tablet, mit wlechem Smart-Home gesteuert wird, sollen nicht ins Internet zugreifen dürfen dürfen. Du willst ja zum einen weder überwacht werden noch sollen die Geräte unerlaubt nach Hause telefonieren.
 
 #### Zusätzlich benötigte Ports/TCP
 Eine Liste der standardisierten Ports findest Du hier: https://de.wikipedia.org/wiki/Liste_der_standardisierten_Ports
@@ -179,7 +179,26 @@ Zusätzliche Ports/UDP
 
 Eigentlich ist es nicht notwendig weitere Ports in seinen Freigeben zu berücksichtigen. Berücksichtigen solltest Du in jedem Fall die mit * gekennzeichneten Ports. Provider nutzen gern die anfallenden Logfiles der Server, um Rückschlüsse auf die Internetnutzung und die Anzahl der Geräte im Netzwerk zu erhalten. Du solltest Dir hier Gedanken machen, ob nicht zumindest DNS-Abfragen nur an den internen Router erlaubt sein sollten. Leider haben die wenigsten Router einen NTP-Server, so dass man die Zeitsynchronisation darüber nutzen kann.
 
+### Geräte die nur im internen Netzwerk bleiben sollen
 
+Der Aufbau einer neuen Firewallregel ist denkbar einfach. Es gibt zwei verschiedene Netzwerkschnittstellen
+
+1. ppp0 -> die Internetverbindung mit der öffentlichen IP-Adresse
+2. eth0 -> die interne Schnittstelle
+
+Beide Schnittstellen sollten in der firewall.conf auf DEV_EXTERN (ppp0) und DEV_INTERN (eth0) definiert sein.
+
+``` $FW ``` -> Variable mit dem Programmnamen ``` iptables ```
+``` -A ```
+``` $rulename ``` -> Variable mit dem im Script vergebenen Namen der Firewall-Regel, damit die Regel auch dahin gesetzt wird, wo sie sein soll
+``` -i ``` -> Input-Device (Netzwerkschnittstelle
+``` $DEV_INTERN ``` -> die aus der firewall.conf bezogene Eintrag zur internen Netzwerkschnittstelle
+``` -o ``` -> Output-Device (Netzwerkschnittstelle)
+``` $DEV_INTERN ``` -> die aus der firewall.conf bezogene Eintrag zur internen Netzwerkschnittstelle
+``` -j ```
+``` ACCEPT ``` -> Diese Regel darf
+
+``` $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -j ACCEPT  ## nach Intern darf kommuniziert werden ```
 
 
 
