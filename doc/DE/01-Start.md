@@ -48,6 +48,12 @@ Chain TEST (2 references)
     0     0 LOG        all  --  *      *       0.0.0.0/0            0.0.0.0/0            LOG flags 0 level 4 prefix "[FW] DENY-TEST "
     0     0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0        
 ```
+```
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 TEST       all  --  *      *       192.168.100.0/24     0.0.0.0/0           
+    0     0 TEST       all  --  *      *       0.0.0.0/0            192.168.100.0/24     state RELATED,ESTABLISHED
+```
 
 Du siehst nun zwei Angaben **source** und **destination**, die jeweils mit 0.0.0.0/0 angegeben sind. Alle Einträge die zu dieser Regel gesetzt würden, erlauben damit den Zugriff nach überall hin. Eingehend wie Ausgehend. Das ist nun genau das was Du ganz sicher nicht möchtest. Das gleiche gilt für die beiden Einträge unter **in** und **out**, welches die betreffenden Schnittstellen definieren würde.
 
@@ -68,6 +74,10 @@ Die Variable ``` current_object_d[$count]="" ``` (Destination/Ziel) kann meist l
 
 
 
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 TEST       all  --  *      *       192.168.100.0/24     0.0.0.0/0           
+    0     0 TEST       all  --  *      *       0.0.0.0/0            192.168.100.0/24     state RELATED,ESTABLISHED
 
 
 
