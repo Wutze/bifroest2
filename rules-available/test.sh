@@ -8,5 +8,5 @@ rulename="TEST"
 count=$(( $count + 1 ))
 forwardrule[$count]="$rulename"
 $FW -N $rulename
-current_object_s[$count]="192.168.100.0/24"
+current_object_s[$count]=""
 current_object_d[$count]=""
