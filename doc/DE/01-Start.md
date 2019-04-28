@@ -6,16 +6,12 @@ Viel Spaß
 
 **Du hast zwei verschiedene Möglichkeiten Deine Firewall aufzubauen.**
 
-1. Netzwerk bezogene Konfiguration
-
-Vorteil: Wenige Dateien
-
+1. Netzwerk bezogene Konfiguration<br  />
+Vorteil: Wenige Dateien<br  />
 Nachteil: Viele Regelsets (Unübersichtlich)
 
-2. Host bezogene Konfiguration
-
-Vorteil: Wenige Regelsets
-
+2. Host bezogene Konfiguration<br />
+Vorteil: Wenige Regelsets<br />
 Nachteil: Viele Dateien
 
 Du kannst unter bestimmten Voraussetzungen beide Varianten miteinander kombinieren, das braucht aber eine umfassende Planung und etwas Kenntnisse zur Verwendung von Subnets.
