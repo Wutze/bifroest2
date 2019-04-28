@@ -7,7 +7,12 @@ Viel Spaß
 **Du hast zwei verschiedene Möglichkeiten Deine Firewall aufzubauen.**
 
 1. Netzwerk bezogene Konfiguration
+Vorteil: Wenige Dateien
+Nachteil: Viele Regelsets (Unübersichtlich)
+
 2. Host bezogene Konfiguration
+Vorteil: Wenige Regelsets
+Nachteil: Viele Dateien
 
 Du kannst unter bestimmten Voraussetzungen beide Varianten miteinander kombinieren, das braucht aber eine umfassende Planung und etwas Kenntnisse zur Verwendung von Subnets.
 
@@ -34,9 +39,9 @@ current_object_d[$count]=""
 
 Bitte dabei beachten, dass der Wert ``` rulename ``` eindeutig ist und nicht doppelt in Deiner Firewallkonfiguration vorkommt. Sonst wird die Firewall nicht so funktionieren wie Du das möchtest.
 
-Ist die Datei gespeichert wechselst Du in das Verzeichnis ``` rules-enabled ```. Dort legst Du dann einen symbolischen Link mit ``` ln -s ../rules-available/ [dateiname.sh] 20-dateiname.sh ``` an.
+Ist die Datei gespeichert wechselst Du in das Verzeichnis ``` rules-enabled ```. Dort legst Du dann einen symbolischen Link mit ``` ln -s ../rules-available/ [dateiname.sh] [20-dateiname.sh] ``` an.
 
-**Wichtig!**: Der Link benötigt die Endung *.sh, da die Datei sonst nicht eingelesen/aktiviert wird!
+**Wichtig!**: Der Link benötigt die Endung *.sh, da die Datei sonst nicht eingelesen/aktiviert wird! Die Ziffer im Link liest die Datei in aufsteigender Reihenfolge ein. 
 
 Nach dem Neustart der Firewall ist das Regelset, welches hier mit dem Namen TEST angegeben ist, aktiviert, hat jedoch keinerlei Funktionen.
 Mit ``` iptables -nvL -t filter ``` kannst Du nun überprüfen, welche Einträge in der Firewall gemacht worden sind. Das Regelset "Test" sollte wie folgt aussehen:
@@ -48,11 +53,12 @@ Chain TEST (2 references)
     0     0 LOG        all  --  *      *       0.0.0.0/0            0.0.0.0/0            LOG flags 0 level 4 prefix "[FW] DENY-TEST "
     0     0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0        
 ```
+In der FORWARD Policy sollte der Eintrag in dieser Form stehen.
 ```
 Chain FORWARD (policy DROP 0 packets, 0 bytes)
  pkts bytes target     prot opt in     out     source               destination         
-    0     0 TEST       all  --  *      *       192.168.100.0/24     0.0.0.0/0           
-    0     0 TEST       all  --  *      *       0.0.0.0/0            192.168.100.0/24     state RELATED,ESTABLISHED
+    0     0 TEST       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 TEST       all  --  *      *       0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
 ```
 
 Du siehst nun zwei Angaben **source** und **destination**, die jeweils mit 0.0.0.0/0 angegeben sind. Alle Einträge die zu dieser Regel gesetzt würden, erlauben damit den Zugriff nach überall hin. Eingehend wie Ausgehend. Das ist nun genau das was Du ganz sicher nicht möchtest. Das gleiche gilt für die beiden Einträge unter **in** und **out**, welches die betreffenden Schnittstellen definieren würde.
@@ -61,9 +67,9 @@ An dieser Stelle musst Du Dich endgültig entscheiden, ob Du eine Netzwerkkonfig
 
 ## Netzwerkweite Konfiguration
 
-Unterscheiden musst Du nun, ob Du mehrere interne IP-Netzwerke benutzt oder ob es nur ein IP-Netzwerk ist.
+Unterscheiden musst Du nun, ob Du mehrere interne IP-Netzwerke benutzt oder ob es nur ein IP-Netzwerk ist. Das Beispiel geht an der Stelle auf nur ein verwendetes Netzwerk ein.
 
-Um eine Netzwerkweite Konfiguration zu  erhalten, in der dann alle weiteren Einträge zu jedem einzelnen Gerät innerhalb des eigenen Netzwerkes gemacht werden müssen, bedarf eines Eintrages in der ``` current_object_s[$count]="" ```. Diese Variable definiert die Herkunft (Source) des IP-Netzes, welches Du benutzt. Der Eintrag würde dann 254 benutzbare IP-Adressen umfassen, was einer Standard-Konfiguration der üblichen Netzwerke entspräche.
+Um eine Netzwerkweite Konfiguration zu  erhalten, in der dann alle weiteren Einträge zu jedem einzelnen Gerät innerhalb des eigenen Netzwerkes gemacht werden müssen, bedarf eines Eintrages in der ``` current_object_s[$count]="" ```. Diese Variable definiert die Herkunft (Source) des IP-Netzes, welches Du benutzt. Der Eintrag würde dann 254 benutzbare IP-Adressen umfassen, was einer Standard-Konfiguration der üblicherweise aufzufindenen Netzwerke entspräche.
 
 ``` current_object_s[$count]="192.168.100.0/24" ```
 
@@ -71,15 +77,31 @@ Du kannst allerdings auch diesen Wert frei lassen, so dass die Firewall dann aut
 
 Die Variable ``` current_object_d[$count]="" ``` (Destination/Ziel) kann meist leer bleiben, sie wird immer mit 0.0.0.0/0, so man das Netzwerk (Source) in jede erlaubte und selbst definierte Richtung kommunizieren lassen möchte. Das wäre die Grundeinstellung, da die meisten eher selten, mehrere verschiedene interne IP-Netze in Benutzung haben werden. Zudem würden viele IP-Adressen im Internet nicht erreichbar gemacht. Hier solltest Du schon genau wissen was Du tust, da sonst Verbindungen ins Internet abgelehnt werden.
 
+Mit ``` iptables -nvL -t filter ``` würde der Eintrag in der FORWARD-Policy nun diese Form besitzen.
 
-
-
+```
 Chain FORWARD (policy DROP 0 packets, 0 bytes)
  pkts bytes target     prot opt in     out     source               destination         
     0     0 TEST       all  --  *      *       192.168.100.0/24     0.0.0.0/0           
     0     0 TEST       all  --  *      *       0.0.0.0/0            192.168.100.0/24     state RELATED,ESTABLISHED
+```
 
+Das Ruleset "TEST" besitzt noch keine weiteren Einträge, es sollte sich nicht verändert haben.
 
+## Host bezogene Konfiguration
+
+Hostbezogene Konfigurationen haben den Nachteil mehr Dateien in Anspruch zu nehmen. Gleichzeitig aber ist die Fehleranfälligkeit durch falsche Einträge im Firewallscript wesentlich geringer. Man verliert nicht die Übersicht, wenn man nur einem Teil der verwendeten Netzwerkgeräte Zugriff ins Internet gewähren will. Jetzt wird die IP des zu konfigurierenden Hosts benötigt, wonach der Eintrag dann so aussieht:
+
+``` current_object_s[$count]="192.168.100.10/32" ```
+
+Die FORWARD-Policy hat sich folgendermaßen verändert. Nur noch der Client mit der Source (IP) 192.168.100.10 darf überall hin kommunizieren, auch von überall her, darf nur mit dem Client interagiert werden. Eindeutig zu erkennen am fehlenden CIDR-Suffix "xxx.xxx.xxx.xxx/nn".
+
+```
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination    
+    0     0 TEST       all  --  *      *       192.168.100.10       0.0.0.0/0           
+    0     0 TEST       all  --  *      *       0.0.0.0/0            192.168.100.10       state RELATED,ESTABLISHED
+```
 
 
 https://www.heise.de/netze/tools/netzwerkrechner/
