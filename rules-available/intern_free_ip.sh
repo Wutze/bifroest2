@@ -43,3 +43,4 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -j ACCEPT
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -j ACCEPT
 $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -j ACCEPT
 
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.129 -p tcp -m multiport --dport 80,443 -j ACCEPT ## Discourse Board
