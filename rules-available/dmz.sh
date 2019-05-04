@@ -63,7 +63,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.11  
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.13  -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.2  -j ACCEPT		# PC Webconsole
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.104 -j ACCEPT		# Telefon
-
+$FW -A $rulename -i $DEV_DMZ1 -s 172.16.16.57 -d $NET_VPN0 -j ACCEPT		# Telefon -> VPN
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -d 172.16.16.25 -j ACCEPT		## gitlab2
 $FW -A $rulename -o $DEV_INTERN -i $DEV_DMZ1 -s 172.16.16.25 -j ACCEPT		## gitlab2
