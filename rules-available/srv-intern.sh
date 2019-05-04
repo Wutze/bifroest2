@@ -58,7 +58,8 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multi
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.23 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cloud.home/update rss
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multiport --dport 80,443,993 -j ACCEPT          ## isp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.25 -p tcp -m multiport --dport 80,443,993 -j ACCEPT          ## webmail.home
-
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.26 -p tcp -m multiport --dport 53 -j ACCEPT		## mobiphone
+$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.26 -d 172.16.16.57 -j ACCEPT		## mobiphone
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.52 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## kleiner Fernseher
 
 ## VPN
