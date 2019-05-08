@@ -74,3 +74,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.23 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.23 -j ACCEPT
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.50 -j ACCEPT
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.50 -j ACCEPT
+
+## mail2 (neuer Maislerver)
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.24 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.24 -j ACCEPT
