@@ -42,6 +42,7 @@ $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_EXTERN -d 52.209.220.122 -j
 
 $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_EXTERN -j ACCEPT
 $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_INTERN -j ACCEPT
+$FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_DMZ1 -j ACCEPT
 
 $FW -A INPUT -s $SAMSUNG1 -j ACCEPT
 $FW -A OUTPUT -d $SAMSUNG1 -j ACCEPT
