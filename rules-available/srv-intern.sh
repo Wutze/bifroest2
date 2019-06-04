@@ -62,6 +62,8 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.26 -p tcp -m multi
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.26 -d 172.16.16.57 -j ACCEPT		## mobiphone
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.52 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## kleiner Fernseher
 
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.30 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## wlan0.raspi.home
+
 ## VPN
 $FW -A $rulename -i $DEV_INTERN -d $NET_VPN0 -j ACCEPT		# VPN
 
