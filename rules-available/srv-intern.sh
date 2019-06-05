@@ -59,7 +59,10 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -p tcp -m multi
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.13 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## db.home
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## freimeuterer
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.16 -p tcp -m multiport --dport 80,143,443,587,993 -j ACCEPT          ## pgp.home
+
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 22,80,443 -j ACCEPT          ## tserver
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -s 192.168.104.17 -j ACCEPT          ## tserver
+
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.20 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## gitlab
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cryptpad
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.23 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cloud.home/update rss
