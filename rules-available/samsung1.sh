@@ -40,6 +40,8 @@ $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_EXTERN -d 52.210.168.19 -j 
 $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_EXTERN -d 52.209.220.122 -j DROP
 
 
+$FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_EXTERN -p tcp -m multiport --dport 53 -j DROP ## DNS nach draußen sperren
+$FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_EXTERN -p udp -m multiport --dport 53 -j DROP ## DNS nach draußen sperren
 $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_EXTERN -j ACCEPT
 $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_INTERN -j ACCEPT
 $FW -A $rulename -i $DEV_INTERN -s $SAMSUNG1 -o $DEV_DMZ1 -j ACCEPT
