@@ -38,6 +38,7 @@ current_object_d[$count]="0.0.0.0/0"
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HTTP/S, SSH -> DMZ
 $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -p tcp -m multiport --dport 22,53,80,443 -j ACCEPT	## HHTP/S, SSH -> LAN1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -p udp -m multiport --dport 53 -j ACCEPT	## DNS zu DNS3
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -p udp -m multiport --dport 123 -j DROP		##
 
