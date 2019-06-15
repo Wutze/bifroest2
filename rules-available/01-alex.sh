@@ -65,16 +65,26 @@ $FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.54 -d $DNS_INTERN2 -j A
 $FW -A $rulename -i $DEV_LAN1 -o $DEV_DMZ1 -s 10.10.10.54 -j ACCEPT		## Alex PC2
 
 
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.58 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.58 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.58 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.58 -d $DNS1 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.58 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
-#$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.58 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.11 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS2
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.11 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS2
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.11 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS2
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.11 -d $DNS1 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS2
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.11 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS2
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.11 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS2
 
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.11 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## eth0.raspi.home
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.12 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS3
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.12 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS3
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.12 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS3
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.12 -d $DNS1 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS3
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.12 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS3
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.12 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS3
+
+
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.11 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## eth0.asgard.home
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.12 -p tcp -m multiport --dport 80,443 -j ACCEPT            ## eth0.raspi.home
 #$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.30 -d $DNS_INTERN1 -j ACCEPT            ## eth0.raspi.home
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.11 -d $NET_INTERN -j ACCEPT            ## eth0.raspi.home
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.11 -d $NET_INTERN -j ACCEPT            ## eth0.asgard.home
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_INTERN -s 10.10.10.12 -d $NET_INTERN -j ACCEPT            ## eth0.raspi.home
 
 
 

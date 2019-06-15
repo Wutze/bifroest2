@@ -38,19 +38,12 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN2 -p icmp -j ACCEPT		## icmp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> INTERN
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -p icmp -j ACCEPT		## icmp
 
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
-
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -d $DNS1 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p udp -m multiport --dport 53 -j ACCEPT            ## DNS1
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.15 -p udp -m multiport --dport 123 -j ACCEPT            ## NTP-Server
 
