@@ -85,6 +85,6 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.24 -j ACCEPT
 #$FW -t nat -I PREROUTING -p tcp -i $DEV_DMZ --dport 5555 -j DNAT --to 172.16.16.50:22	##
 #$FW -I FORWARD -i $DEV_EXTERN -d 172.16.16.50 -j ACCEPT
 
-$FW -A FORWARD -j ACCEPT -p tcp --dport 22 --sport 5555 -d 172.16.16.50 -m state --state NEW
+$FW -A FORWARD -j ACCEPT -p tcp --sport 5555 -d 172.16.16.50 -m state --state NEW
 $FW -t nat -A PREROUTING -i $DEV_EXTERN -p tcp --dport 5555 -j DNAT --to-destination 172.16.11.50:22
-$FW -I FORWARD -i $DEV_EXTERN -d 172.16.16.50 -j ACCEPT
+#$FW -I FORWARD -i $DEV_EXTERN -d 172.16.16.50 -j ACCEPT
