@@ -56,10 +56,6 @@ $FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.108 -j ACCEPT
 #$FW -t nat -I PREROUTING -s $PRIVATE_VPN1 -p tcp -m multiport --dport 53,80,443,9050 -j DNAT --to 172.16.16.23:9050
 #$FW -t nat -I PREROUTING -s $PRIVATE_VPN1 -p udp -m multiport --dport 53 -j DNAT --to 172.16.16.23:9050
 
-## temp SSH
-$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 5555 -j DNAT --to 172.16.16.50:22	##
-$FW -t nat -I PREROUTING -p udp -i $DEV_DMZ --dport 5555 -j DNAT --to 172.16.16.50:22	##
-$FW -I FORWARD -i $DEV_EXTERN -d 172.16.16.50 -j ACCEPT
 
 
 
