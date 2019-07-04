@@ -31,6 +31,7 @@ $FW -N $rulename
 ######
 ## Source Host or Net
 current_object_s[$count]="192.168.104.64/26"
+## 64 -127
 ## Destination Host or Net
 current_object_d[$count]="0.0.0.0/0"
 ########################################################
@@ -61,6 +62,10 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.102 -p tcp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.103 -p tcp -m multiport --dport 80,443 -j ACCEPT	## InaPhone
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.103 -p udp -m multiport --dport 53 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.103 -p tcp -m multiport --dport 53 -j ACCEPT		##
+
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.104 -p tcp -m multiport --dport 80,443 -j ACCEPT	## Tab1
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.108 -p tcp -m multiport --dport 80,443 -j ACCEPT	## vpn.home 
 
