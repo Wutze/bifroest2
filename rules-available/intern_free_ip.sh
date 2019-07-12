@@ -46,13 +46,13 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -j ACCEPT
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.129 -p tcp -m multiport --dport 80,443 -j ACCEPT ## Discourse Board
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.131 -p tcp -m multiport --dport 80,443 -j ACCEPT	## Tina Phone
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.131 -p udp -m multiport --dport 53 -j ACCEPT		##
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.131 -p tcp -m multiport --dport 53 -j ACCEPT		##
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.131 -p udp -m multiport --dport 53 -j ACCEPT		##
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.131 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.137 -p tcp -m multiport --dport 80,443 -j ACCEPT	## iPAD
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.137 -p udp -m multiport --dport 53 -j ACCEPT		##
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.137 -p tcp -m multiport --dport 53 -j ACCEPT		##
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.137 -p udp -m multiport --dport 53 -j ACCEPT		##
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.137 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.104 -p tcp -m multiport --dport 80,443 -j ACCEPT	## GalaxyPAD
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p udp -m multiport --dport 53 -j ACCEPT		##
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p tcp -m multiport --dport 53 -j ACCEPT		##
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p udp -m multiport --dport 53 -j ACCEPT		##
+#$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p tcp -m multiport --dport 53 -j ACCEPT		##
