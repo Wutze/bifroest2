@@ -32,7 +32,7 @@ $FW -N $rulename
 ## damit der Router weiß, wohin die Antwortpakete gesendet werden dürfen.
 ## "current_object_d" kann jedoch leer bleiben.
 ######
-## Source Host or Net
+## Source Host or Net (129-190)
 current_object_s[$count]="192.168.104.128/26"
 ## Destination Host or Net
 current_object_d[$count]="0.0.0.0/0"
@@ -53,6 +53,6 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.137 -p tcp -m mult
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.137 -p udp -m multiport --dport 53 -j ACCEPT		##
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.137 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.104 -p tcp -m multiport --dport 80,443 -j ACCEPT	## GalaxyPAD
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.140 -p tcp -m multiport --dport 80,443 -j ACCEPT	## GalaxyPAD
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p udp -m multiport --dport 53 -j ACCEPT		##
 #$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.104 -p tcp -m multiport --dport 53 -j ACCEPT		##
