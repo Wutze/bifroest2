@@ -57,6 +57,12 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.50 -j ACCEPT
 
 $FW -A OUTPUT -o $DEV_DMZ1 -d 172.16.16.50 -j ACCEPT	# Tor-Service
 
+## Webserver2 DMZ
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.49 -p tcp -m multiport --dport 80,443 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.49 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.49 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.49 -j ACCEPT
+
 ## Telefonanlage DMZ
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57 -p udp -m multiport --dport 5060 -j ACCEPT		# SIP Telekom
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57 -j ACCEPT		# SIP Telekom
