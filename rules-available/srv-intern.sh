@@ -68,7 +68,7 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -s 192.168.104.17 -j ACCEPT        
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.20 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## gitlab
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.21 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cryptpad
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.23 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## cloud.home/update rss
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.23 -p tcp -m multiport --dport 80,443,587 -j ACCEPT          ## cloud.home/update rss
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.24 -p tcp -m multiport --dport 80,443,993 -j ACCEPT          ## isp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.25 -p tcp -m multiport --dport 80,443,993 -j ACCEPT          ## webmail.home
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.26 -p tcp -m multiport --dport 53 -j ACCEPT		## mobiphone
