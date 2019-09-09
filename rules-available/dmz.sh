@@ -99,7 +99,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.24 -j ACCEPT
 
 ## Windows 7
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.133 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.133 -j ACCEPT ## temporär zulassen wegen iPad
+#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.133 -j ACCEPT ## temporär zulassen wegen iPad
 
 
 ## temp SSH
