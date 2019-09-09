@@ -44,6 +44,11 @@ current_object_d[$count]="0.0.0.0/0"
 #$FW -A $rulename -p tcp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53,80,443 -j ACCEPT ## DNS,HTTP/S
 #$FW -A $rulename -p udp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53 -j ACCEPT ## DNS
 
+## Intern darf alles
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_DMZ1 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -j ACCEPT
+
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT		# NTP fürs Netz zulassen nach ntp.home
 
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -d 192.168.104.11 -j ACCEPT
@@ -91,6 +96,9 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.23 -j ACCEPT
 ## mail2 (neuer Maislerver)
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.24 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.24 -j ACCEPT
+
+## Windows 7
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.133 -j ACCEPT
 
 ## temp SSH
 #$FW -t nat -I PREROUTING -p tcp -i $DEV_EXTERN --dport 5555 -j DNAT --to 172.16.16.50:22	##
