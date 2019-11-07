@@ -63,3 +63,6 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.147 -p tcp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.148 -p tcp -m multiport --dport 80,443 -j ACCEPT	## PetraNotebook
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.148 -p udp -m multiport --dport 53 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.148 -p tcp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.149 -p tcp -m multiport --dport 80,443 -j ACCEPT	## PetraNotebook
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.149 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.149 -p tcp -m multiport --dport 53 -j ACCEPT		##
