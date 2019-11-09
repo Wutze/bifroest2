@@ -59,6 +59,7 @@ $FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.108 -j ACCEPT
 ## OpenTTD
 $FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 3979 -j DNAT --to 192.168.104.2	##
 $FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 3979 -j DNAT --to 192.168.104.2	##
+$FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 3957 -j DNAT --to 192.168.104.2	##
 $FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.2 -j ACCEPT
 
 
