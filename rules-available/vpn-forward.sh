@@ -56,10 +56,7 @@ $FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.108 -j ACCEPT
 #$FW -t nat -I PREROUTING -s $PRIVATE_VPN1 -p tcp -m multiport --dport 53,80,443,9050 -j DNAT --to 172.16.16.23:9050
 #$FW -t nat -I PREROUTING -s $PRIVATE_VPN1 -p udp -m multiport --dport 53 -j DNAT --to 172.16.16.23:9050
 
-## OpenTTD
-$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 3979 -j DNAT --to 192.168.104.2	##
-$FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 3979 -j DNAT --to 192.168.104.2	##
-$FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 3957 -j DNAT --to 192.168.104.2	##
-$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.2 -j ACCEPT
+
+
 
 
