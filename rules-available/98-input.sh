@@ -51,7 +51,9 @@ $FW -A INPUT -p tcp -i $DEV_EXTERN -m multiport --dport 80,443 -j ACCEPT	# Auf d
 $FW -I INPUT -p tcp --dport 443 -i $DEV_EXTERN -m state --state NEW -m recent --set
 $FW -I INPUT -p tcp --dport 443 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP
 
-
+## OpenTTD Input
+$FW -A INPUT -p udp -i $DEV_EXTERN -j ACCEPT
+$FW -A INPUT -p tcp -i $DEV_EXTERN -j ACCEPT
 
 
 ## Alles was einmal rausgelassen wurde, darf auch zurück antworten
