@@ -55,7 +55,7 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.100 -p tcp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.100 -p udp -m multiport --dport 53 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.100 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.101 -p tcp -m multiport --dport 53,80,443,8080,64738 -j ACCEPT	## MicroPhone
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.101 -p tcp -m multiport --dport 53,80,443,1935,8080,64738 -j ACCEPT	## MicroPhone
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p udp -m multiport --dport 53 -j ACCEPT		## dns
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.101 -d 172.16.16.57 -j ACCEPT		## pbx
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.101 -p udp -m multiport --dport 1194 -j ACCEPT	## vpn von innen aufbauen lassen
