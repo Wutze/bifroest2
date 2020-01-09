@@ -76,6 +76,10 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.106 -p tcp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.106 -p udp -m multiport --dport 53,80,443,123 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.106 -p tcp -m multiport --dport 53,80,443,123 -j ACCEPT		##
 
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.107 -p tcp -m multiport --dport 80,443 -j ACCEPT	## YazanPhone
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.107 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.107 -p tcp -m multiport --dport 53 -j ACCEPT		##
+
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.108 -p tcp -m multiport --dport 80,443 -j ACCEPT	## vpn.home 
 
 ########################################################
