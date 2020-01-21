@@ -102,6 +102,10 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.133 -j ACCEPT
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.133 -j ACCEPT ## temporär zulassen wegen iPad
 
 
+## proxmox mailgateway test
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.135 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.135 -j ACCEPT
+
 ## temp SSH
 #$FW -t nat -I PREROUTING -p tcp -i $DEV_EXTERN --dport 5555 -j DNAT --to 172.16.16.50:22	##
 #$FW -t nat -I PREROUTING -p tcp -i $DEV_DMZ --dport 5555 -j DNAT --to 172.16.16.50:22	##
