@@ -38,6 +38,10 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_LAN2 -p icmp -j ACCEPT		## icmp
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -p tcp -m multiport --dport 22,80,443 -j ACCEPT	## HHTP/S, SSH -> INTERN
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -p icmp -j ACCEPT		## icmp
 
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.9 -p tcp -m multiport --dport 80,443,9418 -j ACCEPT	## Neuer Router
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.9 -p udp -m multiport --dport 53 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.9 -p tcp -m multiport --dport 53 -j ACCEPT		##
+
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS1 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS1
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS2 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS1
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -d $DNS3 -p tcp -m multiport --dport 53 -j ACCEPT            ## DNS1

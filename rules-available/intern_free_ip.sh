@@ -78,6 +78,3 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.152 -p tcp -m mult
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.152 -p udp -m multiport --dport 53 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.152 -p tcp -m multiport --dport 53 -j ACCEPT		##
 
-$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.9 -p tcp -m multiport --dport 80,443,9418 -j ACCEPT	## Neuer Router
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.9 -p udp -m multiport --dport 53 -j ACCEPT		##
-$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.9 -p tcp -m multiport --dport 53 -j ACCEPT		##
