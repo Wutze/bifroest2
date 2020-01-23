@@ -19,6 +19,7 @@ cp -a firewall-master/. /opt/firewall
 ```
 
 # Konfiguration
+Kopiere ``` firewall.conf.sample ``` nach ``` firewall.conf ```
 
 * ``` firewall.conf ```
 Nicht jeder wird so viele Schnittstellen auf dem Router haben. Deswegen kann man die entsprechenden und nicht benutzten Variablen auch löschen, sie sind nicht unabdingbar notwendig, wenn die Schnittstellen nicht vorhanden sind. Sie dienen hier lediglich als Beispiel.
