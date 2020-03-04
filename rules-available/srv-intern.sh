@@ -57,13 +57,6 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.2 -j ACCEPT       
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.2 -j ACCEPT          ## pc
 $FW -A $rulename -i $DEV_INTERN -s 192.168.104.2 -o $DEV_LAN1 -j ACCEPT          ## pc
 
-### OpenTTD-Server
-$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 3979 -j DNAT --to 192.168.104.2	##
-$FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 3979 -j DNAT --to 192.168.104.2	##
-$FW -t nat -I PREROUTING -p tcp -i $DEV_EXTERN --dport 3979 -j DNAT --to 192.168.104.2	##
-$FW -t nat -I PREROUTING -p tcp -i $DEV_INTERN --dport 3979 -j DNAT --to 192.168.104.2	##
-$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.2 -j ACCEPT
-
 ## Proxmox
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.15 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## proxmox updates
 
