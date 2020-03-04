@@ -68,7 +68,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.49 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.49 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.49 -j ACCEPT
 
-## fahrbrik DMZ
+## pbxneu DMZ
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.48 -p tcp -m multiport --dport 80,443 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.48 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.48 -j ACCEPT
