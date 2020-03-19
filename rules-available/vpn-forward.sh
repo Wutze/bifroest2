@@ -33,7 +33,7 @@ $FW -N $rulename
 ## "current_object_d" kann jedoch leer bleiben.
 ######
 ## Source Host or Net
-current_object_s[$count]="0.0.0.0/0"
+current_object_s[$count]="10.8.0.0/24"
 ## Destination Host or Net
 current_object_d[$count]="0.0.0.0/0"
 ########################################################
@@ -44,8 +44,8 @@ current_object_d[$count]="0.0.0.0/0"
 ####$FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -s 192.168.104.108 -j ACCEPT		##
 ####$FW -A $rulename -i $DEV_INTERN -o $DEV_LAN1 -s 192.168.104.108 -j ACCEPT		##
 ####$FW -A $rulename -i $DEV_INTERN -o $DEV_INTERN -s 192.168.104.108 -j ACCEPT		##
-#$FW -A $rulename -i $DEV_INTERN -d $NET_VPN0 -j ACCEPT		##
-#$FW -A $rulename -o $DEV_EXTERN -s $NET_VPN0 -j ACCEPT		##
+$FW -A $rulename -i $DEV_INTERN -d $NET_VPN0 -j ACCEPT		##
+$FW -A $rulename -o $DEV_EXTERN -s $NET_VPN0 -j ACCEPT		##
 
 $FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.108	##
 $FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 1194 -j DNAT --to 192.168.104.108	##
