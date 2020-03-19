@@ -47,9 +47,9 @@ $FW -A $rulename -s $PRIVATE_VPN1 -o $DEV_LAN1 -j ACCEPT		##
 $FW -A $rulename -i $DEV_INTERN -d $NET_VPN0 -j ACCEPT		##
 $FW -A $rulename -o $DEV_EXTERN -s $NET_VPN0 -j ACCEPT		##
 
-#$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.108	##
-#$FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 1194 -j DNAT --to 192.168.104.108	##
-#$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.108 -j ACCEPT
+$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.108	##
+$FW -t nat -I PREROUTING -p udp -i $DEV_INTERN --dport 1194 -j DNAT --to 192.168.104.108	##
+$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.108 -j ACCEPT
 
 ## VPN in die DMZ verschieben - Vorbereitung!
 #$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 172.16.16.108	##
@@ -58,9 +58,9 @@ $FW -A $rulename -o $DEV_EXTERN -s $NET_VPN0 -j ACCEPT		##
 
 
 ## Test VPN-Server
-$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.30	##
-$FW -t nat -I PREROUTING -p udp -i $DEV_DMZ1 --dport 1194 -j DNAT --to 192.168.104.30	##
-$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.30 -j ACCEPT
+#$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.30	##
+#$FW -t nat -I PREROUTING -p udp -i $DEV_DMZ1 --dport 1194 -j DNAT --to 192.168.104.30	##
+#$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.30 -j ACCEPT
 
 ## das sollte Tor aktivieren, läuft nicht, später testen
 #$FW -A $rulename -s $PRIVATE_VPN1 -d 172.16.16.23 -j ACCEPT
