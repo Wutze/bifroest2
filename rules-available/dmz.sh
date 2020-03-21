@@ -128,7 +128,8 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.108 -p tcp -m multipor
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.108 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.108 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.108 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -p udp --dport 10000:20000 -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.108 -p udp --dport 10000:20000 -j ACCEPT # RTP Scheiße
+#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.108 -p udp --dport 10000:20000 -j ACCEPT # RTP Scheiße
 
 ## temp SSH
 #$FW -t nat -I PREROUTING -p tcp -i $DEV_EXTERN --dport 5555 -j DNAT --to 172.16.16.50:22	##
