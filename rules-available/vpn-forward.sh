@@ -55,7 +55,7 @@ $FW -A $rulename -s $NET_VPN0 -o $DEV_DMZ1 -j ACCEPT
 $FW -A $rulename -s $NET_VPN0 -o $DEV_LAN1 -j ACCEPT
 #$FW -A $rulename -s $NET_VPN0 -o $DEV_EXTERN -j ACCEPT
 
-## VPN in die DMZ verschieben - Vorbereitung!
+## VPN2 DMZ - läuft
 $FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 172.16.16.108	##
 $FW -t nat -I PREROUTING -p udp -i $DEV_DMZ1 --dport 1194 -j DNAT --to 172.16.16.108	##
 $FW -I FORWARD -i $DEV_EXTERN -d 172.16.16.108 -j ACCEPT
