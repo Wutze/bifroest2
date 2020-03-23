@@ -68,13 +68,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.49 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.49 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.49 -j ACCEPT
 
-## pbxneu DMZ
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.48 -p tcp -m multiport --dport 80,443 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.48 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.48 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.48 -j ACCEPT
-
-## Telefonanlage DMZ
+## Telefonanlage DMZ alt
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57 -p udp -m multiport --dport 5060 -j ACCEPT		# SIP Telekom
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.57 -j ACCEPT		# SIP Telekom
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.11  -j ACCEPT		# DNS
@@ -84,7 +78,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.57 -d 192.168.104.2  -
 $FW -A $rulename -i $DEV_DMZ1 -s 172.16.16.57 -d $NET_VPN0 -j ACCEPT		# Telefon -> VPN
 $FW -A $rulename -i $DEV_DMZ1 -s 172.16.16.57 -d $NET_INTERN -j ACCEPT		# Telefon -> VPN
 
-## Telefonanlage DMZ testpbx.home
+## Telefonanlage DMZ pbx.home neu
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.56 -p udp -m multiport --dport 5060 -j ACCEPT		# SIP Telekom
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.56 -j ACCEPT		# SIP Telekom
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.56 -d 192.168.104.11  -j ACCEPT		# DNS
@@ -93,6 +87,16 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.56 -d 192.168.104.2  -
 #$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.56 -d 192.168.104.104 -j ACCEPT		# Telefon
 $FW -A $rulename -i $DEV_DMZ1 -s 172.16.16.56 -d $NET_VPN0 -j ACCEPT		# Telefon -> VPN
 $FW -A $rulename -i $DEV_DMZ1 -s 172.16.16.56 -d $NET_INTERN -j ACCEPT		# Telefon -> VPN
+
+## Reserve Telefonanlage DMZ pbx.home
+#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.56 -p udp -m multiport --dport 5060 -j ACCEPT		# SIP Telekom
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.48 -j ACCEPT		# SIP Telekom
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.48 -d 192.168.104.11  -j ACCEPT		# DNS
+#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.56 -d 192.168.104.13  -j ACCEPT
+$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.48 -d 192.168.104.2  -j ACCEPT		# PC Webconsole
+#$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.56 -d 192.168.104.104 -j ACCEPT		# Telefon
+$FW -A $rulename -i $DEV_DMZ1 -s 172.16.16.48 -d $NET_VPN0 -j ACCEPT		# Telefon -> VPN
+$FW -A $rulename -i $DEV_DMZ1 -s 172.16.16.48 -d $NET_INTERN -j ACCEPT		# Telefon -> VPN
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_DMZ1 -d 172.16.16.25 -j ACCEPT		## gitlab2
 $FW -A $rulename -o $DEV_INTERN -i $DEV_DMZ1 -s 172.16.16.25 -j ACCEPT		## gitlab2
@@ -123,7 +127,7 @@ $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.8 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.8 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.8 -j ACCEPT
 
-## Vorbereitung für neuen VPN-Server innerhalb DMZ - VPN2
+## VPN-Server innerhalb DMZ - VPN2
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.108 -p tcp -m multiport --dport 80,443 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.108 -j ACCEPT
 $FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.108 -j ACCEPT
