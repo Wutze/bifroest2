@@ -55,21 +55,12 @@ $FW -A $rulename -s $NET_VPN0 -o $DEV_DMZ1 -j ACCEPT
 $FW -A $rulename -s $NET_VPN0 -o $DEV_LAN1 -j ACCEPT
 #$FW -A $rulename -s $NET_VPN0 -o $DEV_EXTERN -j ACCEPT
 
-## VPN2 DMZ - läuft
+## VPN DMZ - läuft
 $FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 172.16.16.108	##
 $FW -t nat -I PREROUTING -p udp -i $DEV_DMZ1 --dport 1194 -j DNAT --to 172.16.16.108	##
 $FW -I FORWARD -i $DEV_EXTERN -d 172.16.16.108 -j ACCEPT
 
 
-## Test VPN3-Server Raspberry WLAN
-#$FW -t nat -I PREROUTING -p udp -i $DEV_EXTERN --dport 1194 -j DNAT --to 192.168.104.30	##
-#$FW -t nat -I PREROUTING -p udp -i $DEV_DMZ1 --dport 1194 -j DNAT --to 192.168.104.30	##
-#$FW -I FORWARD -i $DEV_EXTERN -d 192.168.104.30 -j ACCEPT
-
-## das sollte Tor aktivieren, läuft nicht, später testen
-#$FW -A $rulename -s $PRIVATE_VPN1 -d 172.16.16.23 -j ACCEPT
-#$FW -t nat -I PREROUTING -s $PRIVATE_VPN1 -p tcp -m multiport --dport 53,80,443,9050 -j DNAT --to 172.16.16.23:9050
-#$FW -t nat -I PREROUTING -s $PRIVATE_VPN1 -p udp -m multiport --dport 53 -j DNAT --to 172.16.16.23:9050
 
 
 
