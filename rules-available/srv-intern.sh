@@ -65,6 +65,7 @@ $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.11 -p tcp -m multi
 ## 11371 - keyserver?
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.12 -p tcp -m multiport --dport 80,443,11371 -j ACCEPT          ## wlan0.raspi.home
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.13 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## db.home
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.14 -p tcp -m multiport --dport 80,443 -j ACCEPT          ## neue db.home 01.05.20
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.16 -p tcp -m multiport --dport 80,143,443,587,993 -j ACCEPT          ## pgp.home
 
 $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.104.17 -p tcp -m multiport --dport 22,80,443 -j ACCEPT          ## tserver
