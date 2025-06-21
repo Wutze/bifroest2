@@ -1,3 +1,79 @@
+# 🛡️ bifroest – Ein modulares Firewall-Skript für iptables
+
+`bifroest` ist ein robustes, einfach verständliches und modular aufgebautes Firewall-Framework auf Basis von `iptables`. Es richtet sich an Admins und Power-User, die klare, nachvollziehbare Regeln für IPv4-Netzwerke brauchen – ohne Blackbox und ohne komplexe Tools wie `firewalld` oder `nftables`.
+
+---
+
+## 🔍 Warum bifroest?
+
+- ✅ **Modularer Aufbau** – Regeln in separaten, einfach zu wartenden Shell-Skripten (`rules-enabled/*.sh`)
+- 🔄 **Fehlertolerant** – Syntaxfehler in einzelnen Regeldateien verhindern nicht das Laden anderer Regeln
+- 🔒 **Sicher gegen Lockouts** – keine Übernahme fehlerhafter Regeln
+- 🧱 **Strukturierte Chains pro Objekt/Zone** – z. B. `ALEX`, `GAST`, `IOT`
+- 📜 **Lesbares Logging** und saubere Trennung von Regeltyp & Zielsystem
+- 🧠 **Leicht verständlich** – ideal zum Lernen oder für den produktiven Einsatz in kleinen bis mittleren Netzwerken
+
+---
+
+## 📦 Aufbau
+
+```bash
+.
+├── main/
+│   ├── init.sh       # Setzt Interfaces, Defaults, vorbereitet iptables
+│   └── ende.sh       # Verarbeitet Regel-Arrays, beendet Skript
+├── rules-enabled/
+│   ├── 01-alex.sh    # Regel für Alex’ Geräte
+│   ├── 02-iot.sh     # Regel für IoT-Netz
+│   └── ...           # Weitere objektbasierte Regeldateien
+├── firewall.sh       # Startet den gesamten Regelaufbau
+└── README.md
+```
+
+---
+
+## 🚀 Schnellstart
+
+```bash
+git clone https://github.com/Wutze/bifroest.git
+cd bifroest
+sudo ./firewall.sh start
+```
+
+**Hinweis:** `iptables` muss installiert und aktiv sein. Das System sollte **IPv4-only** sein oder `nftables` deaktiviert haben.
+
+---
+
+## ✍️ Beispiel-Regeldatei: `rules-enabled/01-alex.sh`
+
+```bash
+rulename="ALEX"
+count=$(( $count + 1 ))
+forwardrule[$count]="$rulename"
+
+$FW -N $rulename
+
+current_object_s[$count]="10.10.10.0/24"
+current_object_d[$count]="0.0.0.0/0"
+
+$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -p tcp --dport 80 -j ACCEPT
+# Weitere spezifische Regeln für DNS, ICMP etc.
+```
+
+---
+
+## 📚 Hinweise
+
+- **Keine festen Includes nötig** – Regeln werden dynamisch mit Bash geladen
+- **Nur gültige Regeln werden verarbeitet**, andere übersprungen
+- Skripte sind klar dokumentiert und leicht nachvollziehbar
+
+---
+
+## ❤️ Lizenz & Mitmachen
+
+`bifroest` steht unter der [EUPL](LICENSE). Pull Requests und Feedback sind willkommen!
+
 # Installation
 
 Das Firewallscript am besten nach ``` /opt/firewall/ ``` kopieren
@@ -37,6 +113,7 @@ DEV_LAN1="eth0"
 DEV_LAN2="eth2" 
 DEV_VPN1="tun0"
 ```
+
 Auch die im weiteren angegebenen Netzwerke, Ports usw. sind oft nur dann von Interesse, wenn man sehr viele Clients im eigenen Netzwerk betreibt. Ebenfalls können die Namen der Variablen so angepasst werden, so dass man sich selbst eigene Namenskonventionen entwickelt, die man sich auch merken kann.
 
 ## Benutzung der Firewall, Starten, Stoppen usw.
@@ -97,6 +174,3 @@ Im Ordner snippets:
 1. Vorausgesetzt Du hast Multitail installiert, dann füge die Zeilen aus der multitail.conf in die Datei /etc/multitail.conf ein. Durch den Aufruf von: ``` multitail -s 2 -cS microwall /var/log/syslog ``` hast Du dann eine farblich abgestufte Ausgabe, die das auffinden von Fehlern vereinfacht.
 
 2. Ein Start/Stop-Script für ``` /etc/init.d/ ```, einfach da hinein kopieren. Fertig
-
-
-
