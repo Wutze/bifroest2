@@ -61,9 +61,30 @@ do
 done
 
 ## Flooding Regeln
-$FW -A FORWARD -p tcp --syn -m limit --limit 1/s -j ACCEPT
-$FW -A FORWARD -p tcp --tcp-flags SYN,ACK,FIN,RST RST -m limit --limit 1/s -j ACCEPT
-$FW -A FORWARD -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT
+### geändert wegen Zugriff EQS von 1 auf 4!!
+## mal deaktiviert und durch neue Regeln ersetzt
+## 14.07.25
+#$FW -A FORWARD -p tcp --syn -m limit --limit 4/s -j ACCEPT
+#$FW -A FORWARD -p tcp --tcp-flags SYN,ACK,FIN,RST RST -m limit --limit 4/s -j ACCEPT
+#$FW -A FORWARD -p icmp --icmp-type echo-request -m limit --limit 4/s -j ACCEPT
+
+## von hier -> 14.07.25
+# TCP SYN-Flood-Schutz
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -m connlimit --connlimit-above 20 -j DROP
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -m limit --limit 4/s --limit-burst 10 -j ACCEPT
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -j LOG --log-prefix "[FW] DROP-SYN-FLOOD "
+
+# TCP RST-Flood-Schutz
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -m limit --limit 4/s --limit-burst 10 -j ACCEPT
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -j DROP
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -j LOG --log-prefix "[FW] DROP-RST-FLOOD "
+
+# ICMP Echo-Flood-Schutz
+$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -m limit --limit 4/s --limit-burst 10 -j ACCEPT
+$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -j DROP
+$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -j LOG --log-prefix "[FW] DROP-ICMP-FLOOD "
+## <- bis hier
+
 # Mache mal NAT
 $FW -t nat -A POSTROUTING -o $DEV_EXTERN -j MASQUERADE
 ## und alles was nicht mehr passt ab ins Log damit
