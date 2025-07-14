@@ -430,13 +430,7 @@
           "type": "influxdb",
           "uid": "feqawrkjlnvggc"
         },
-        "filters": [
-          {
-            "key": "src",
-            "operator": "=",
-            "value": "192.168.104.109"
-          }
-        ],
+        "filters": [],
         "name": "Filters",
         "type": "adhoc"
       }
