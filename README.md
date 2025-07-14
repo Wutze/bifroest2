@@ -11,11 +11,11 @@
 - 🔒 **Sicher gegen Lockouts** – keine Übernahme fehlerhafter Regeln
 - 🧱 **Strukturierte Chains pro Objekt/Zone** – z. B. `ALEX`, `GAST`, `IOT`
 - 📜 **Lesbares Logging** und saubere Trennung von Regeltyp & Zielsystem
-- 🧠 **Leicht verständlich** – ideal zum Lernen oder für den produktiven Einsatz in kleinen bis mittleren Netzwerken
+- 🧠 **Leicht verständlich** – ideal zum Lernen oder für den produktiven Einsatz in kleinen bis mittleren Netzwerken. Es kann aber auch "ganz groß"
 
 ---
 
-## 📦 Aufbau
+## 📦 grundlegender Aufbau
 
 ```bash
 .
@@ -40,7 +40,7 @@ cd bifroest
 sudo ./firewall.sh start
 ```
 
-**Hinweis:** `iptables` muss installiert und aktiv sein. Das System sollte **IPv4-only** sein oder `nftables` deaktiviert haben.
+**Hinweis:** `iptables` muss installiert und aktiv sein. Das System sollte **IPv4-only** sein und `nftables` deaktiviert haben.
 
 ---
 
