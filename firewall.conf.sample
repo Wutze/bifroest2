@@ -1,90 +1,89 @@
 #!/usr/bin/env bash
-#
-# Simple Firewall-Script with iptables
-# only IPv4
-#
-# (c) by Wutze 2006-18 Version 3.0
-#
-# This file is copyright under the latest version of the EUPL.
-# Please see LICENSE file for your rights under this license.
-# Version 1.x
-#
-# Twitter -> @HuWutze
-#
 
-## per Default alles offen oder alles zu?!
-## ACCEPT nur empfehelenswert zum testen.
-## Ansonsten _MUSS_ (sollte) jede nicht genehmigte Kommunikation blockiert werden.
-## Du entscheidest, was passieren darf, nicht Hersteller, nicht Werbetreibende
-## und erst recht nicht Botnetze und ähnliche "Räuber"!
+# =======================================
+# Firewall Setup Script (Minimal-Konfig)
+# =======================================
 
-DEFAULT_STATUS="DROP"
-#DEFAULT_STATUS="ACCEPT"
+SAMPLE="firewall.conf.sample"
+TARGET="firewall.conf"
 
-DEBUG_FW=1
+echo "### Firewall-Konfigurations-Setup ###"
+echo
 
-case $DEBUG_FW in
-        0) LOG_LIMITER="-m limit";;
-        1) LOG_LIMITER="";;
+# Prüfen ob Sample vorhanden
+if [ ! -f "$SAMPLE" ]; then
+    echo "Fehler: $SAMPLE nicht gefunden!"
+    exit 1
+fi
+
+if [ -f "$TARGET" ]; then
+    read -p "$TARGET existiert bereits. Überschreiben? [j/N]: " overwrite
+    [[ "$overwrite" =~ ^[Jj]$ ]] || { echo "Abbruch."; exit 1; }
+fi
+
+# Externe Schnittstelle automatisch ermitteln
+DEFAULT_DEV_EXTERN=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if ($i=="dev") print $(i+1)}' | head -n1)
+
+# Abfragefunktion mit optionalem Default
+ask() {
+    local varname="$1"
+    local prompt="$2"
+    local default="$3"
+
+    read -p "$prompt" input
+    input="${input:-$default}"
+    if [ -n "$input" ]; then
+        printf '%s="%s"\n' "$varname" "$input" >> "$TARGET"
+    fi
+}
+
+echo "#!/usr/bin/env bash" > "$TARGET"
+echo "# generiert am $(date)" >> "$TARGET"
+echo >> "$TARGET"
+
+# Grundkonfig
+echo 'DEFAULT_STATUS="DROP"' >> "$TARGET"
+echo "DEBUG_FW=1" >> "$TARGET"
+cat >> "$TARGET" <<EOF
+
+case \$DEBUG_FW in
+    0) LOG_LIMITER="-m limit";;
+    1) LOG_LIMITER="";;
 esac
 
-#LOG_LIMITER=""
+EOF
 
-## Schnittstellen definieren
-DEV_INTERN="ens18"
-DEV_EXTERN="ppp0"		# or ppp0
-DEV_DMZ1="ens20"
-DEV_LAN1="ens21"
-DEV_LAN2="ens18:1"
-DEV_LAN3="ens19"
+# Netzwerkgeräte
+ask DEV_INTERN   "Interne Schnittstelle (z. B. ens18): "
+ask DEV_EXTERN   "Externe Schnittstelle [erkannt: $DEFAULT_DEV_EXTERN]: " "$DEFAULT_DEV_EXTERN"
+ask DEV_DMZ1     "DMZ Schnittstelle (z. B. ens20): "
+ask DEV_LAN1     "LAN1 Schnittstelle (z. B. ens21): "
+ask DEV_LAN2     "LAN2 Schnittstelle (optional): "
+ask DEV_LAN3     "LAN3 Schnittstelle (optional): "
 
-## Das interne IP-Netz definieren, welches den
-## Schutz benötigt und keinerlei Dienste im Internet anbieten soll (Dafür gibt es DMZ)
-NET_INTERN="192.168.104.0/24"
-#NET_EXTERN="172.22.0.0/24" 	# wäre bei ppp0 unsinnig da sowieso default gw
+# Netzwerke
+ask NET_INTERN   "Internes Netz (z. B. 192.168.104.0/24): "
+ask NET_LAN1     "LAN1 Netz (z. B. 10.10.10.0/24): "
+ask NET_LAN2     "LAN2 Netz (optional): "
+ask NET_LAN3     "LAN3 Netz (optional): "
+ask NET_DMZ1     "DMZ Netz (z. B. 172.16.16.0/24): "
+ask NET_VPN0     "VPN Netz (z. B. 10.8.0.0/24): "
 
-## Die Netzwerke die Global noch auf diese Firewall zugreifen sollen
-## Hängt meist an der Anzahl der Netzwerkschnittstellen
-NET_LAN1="10.10.10.0/24"	# Alex LAN
-NET_LAN2="192.168.1.0/24"	# WLAN vom Netgear
-NET_LAN3="192.168.105.0/24"	# Reserve Netz
+# VPN User
+ask PRIVATE_VPN1 "OpenVPN User-IP (z. B. 10.8.0.6): "
+ask PRIVATE_VPN2 "OpenVPN User-IP 2 (optional): "
+ask PRIVATE_VPN3 "OpenVPN User-IP 3 (optional): "
+ask PRIVATE_VPN4 "OpenVPN User-IP 4 (optional): "
 
-## Das Netzwerk der "Demilitarisierte Zone" (DMZ)
-## Hier sollten alle Dienste stecken, die irgend eine Verbindung
-## in oder aus dem Internet haben sollen
-## Das wären VPN-Server, Telefonanlage (SIP), Webserver usw.
+# DNS Server
+ask DNS1         "DNS1 (z. B. 1.1.1.1): "
+ask DNS2         "DNS2 (z. B. 9.9.9.9): "
+ask DNS3         "DNS3 (optional): "
+ask DNS_INTERN1  "Interner DNS1 (z. B. 192.168.104.11): "
+ask DNS_INTERN2  "Interner DNS2 (optional): "
 
-NET_DMZ1="172.16.16.0/24"
-#NET_DMZ2="172.11.12.0/24"
+# Firewall-Programm
+echo 'FW="iptables"' >> "$TARGET"
 
-## Das VPN-Netzwerk ist ein spezieller Fall
-## Je nach Konfiguration kann über eine Einwahl aus dem Internet
-## ein Zugang zu Diensten oder ganzen Netzwerken innerhalb der erreichbaren
-## Netzwerke gewährleistet werden.
-NET_VPN0="10.8.0.0/24"
-#NET_VPN1="10.9.0.0/24"
-
-## Definitionen OpenVPN-User
-## Hostroutings für Benutzerdefinierte User
-## Hier werden üblicherweise die Herkunfts-IPs der
-## eingewählten User eingetragen
-PRIVATE_VPN1="10.8.0.6"
-PRIVATE_VPN2=""
-PRIVATE_VPN3=""
-PRIVATE_VPN4=""
-
-## Variable für das verwendete Firewall-Programm
-## hier "iptables"
-FW="iptables"
-
-## Welche DNS-Server dürfen extern abgefragt werden?
-## Die Informationen welcher DNS abgefragt wird, steht im 
-## Konfigurationsfile Deines DNS-Servers unter "forwarders"
-DNS1="1.1.1.1"
-DNS2="9.9.9.9"
-DNS3="9.9.9.10"
-
-## die vom DHCP intern übermittelten DNS-Ziele sind erlaubt
-DNS_INTERN1="192.168.104.11"
-DNS_INTERN2="10.10.10.11"
-
+chmod +x "$TARGET"
+echo "Konfiguration gespeichert in $TARGET"
