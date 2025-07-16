@@ -1,107 +1,83 @@
 #!/usr/bin/env bash
 
-# =======================================
-# Firewall Setup Script
-# Erstellt eine neue firewall.conf basierend auf firewall.conf.sample
-# =======================================
+# ================================
+# Ncurses-basiertes Setup-Skript
+# für firewall.conf
+# ================================
 
-SAMPLE="firewall.conf.sample"
 TARGET="firewall.conf"
+SAMPLE="firewall.conf.sample"
+TMPFILE=$(mktemp)
 
-echo "### Firewall-Konfigurations-Setup ###"
-echo
-
-# Prüfen ob Sample vorhanden
-if [ ! -f "$SAMPLE" ]; then
-    echo "Fehler: $SAMPLE nicht gefunden!"
-    exit 1
-fi
-
-# Ziel nicht überschreiben ohne Nachfrage
 if [ -f "$TARGET" ]; then
-    read -p "$TARGET existiert bereits. Überschreiben? [j/N]: " overwrite
-    case "$overwrite" in
-        j|J) ;;
-        *) echo "Abbruch."; exit 1;;
-    esac
+    dialog --yesno "$TARGET existiert bereits. Überschreiben?" 8 40 || exit 1
 fi
-
-# Standardwerte festlegen
-DEFAULT_STATUS="DROP"
-DEBUG_FW=1
 
 # Externe Schnittstelle automatisch ermitteln
 DEFAULT_DEV_EXTERN=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if ($i=="dev") print $(i+1)}' | head -n1)
 
-# Benutzerdefinierte Eingaben
-read -p "Interne Schnittstelle (z. B. ens18): " DEV_INTERN
-read -p "Externe Schnittstelle [erkannt: $DEFAULT_DEV_EXTERN]: " DEV_EXTERN
-DEV_EXTERN=${DEV_EXTERN:-$DEFAULT_DEV_EXTERN}
-read -p "DMZ Schnittstelle (z. B. ens20): " DEV_DMZ1
-read -p "LAN1 Schnittstelle (z. B. ens21): " DEV_LAN1
-read -p "LAN2 Schnittstelle (optional): " DEV_LAN2
-read -p "LAN3 Schnittstelle (optional): " DEV_LAN3
+# Funktion: Dialog für Eingabe mit Default
+ask() {
+    local varname="$1"
+    local prompt="$2"
+    local default="$3"
 
-read -p "Internes Netz (z. B. 192.168.104.0/24): " NET_INTERN
-read -p "LAN1 Netz (z. B. 10.10.10.0/24): " NET_LAN1
-read -p "LAN2 Netz (z. B. 192.168.1.0/24): " NET_LAN2
-read -p "LAN3 Netz (optional): " NET_LAN3
-read -p "DMZ Netz (z. B. 172.16.16.0/24): " NET_DMZ1
-read -p "VPN Netz (z. B. 10.8.0.0/24): " NET_VPN0
+    dialog --inputbox "$prompt" 8 60 "$default" 2> "$TMPFILE"
+    local result=$(<"$TMPFILE")
+    if [ -n "$result" ]; then
+        printf '%s="%s"\n' "$varname" "$result" >> "$TARGET"
+    fi
+}
 
-read -p "OpenVPN User-IP (z. B. 10.8.0.6): " PRIVATE_VPN1
-read -p "DNS1 (z. B. 1.1.1.1): " DNS1
-read -p "DNS2 (z. B. 9.9.9.9): " DNS2
-read -p "DNS3 (optional): " DNS3
-read -p "Interner DNS1 (z. B. 192.168.104.11): " DNS_INTERN1
-read -p "Interner DNS2 (optional): " DNS_INTERN2
+# Beginn Konfig
+echo "#!/usr/bin/env bash" > "$TARGET"
+echo "# generiert mit dialog am $(date)" >> "$TARGET"
+echo >> "$TARGET"
 
-# Konfiguration schreiben
-echo "Erstelle $TARGET ..."
+echo 'DEFAULT_STATUS="DROP"' >> "$TARGET"
+echo 'DEBUG_FW=1' >> "$TARGET"
 
-cat > "$TARGET" <<EOF
-#!/usr/bin/env bash
-
-# Generiert durch firewall-setup.sh
-# $(date)
-
-DEFAULT_STATUS="$DEFAULT_STATUS"
-DEBUG_FW=$DEBUG_FW
+cat >> "$TARGET" <<EOF
 
 case \$DEBUG_FW in
     0) LOG_LIMITER="-m limit";;
     1) LOG_LIMITER="";;
 esac
 
-DEV_INTERN="$DEV_INTERN"
-DEV_EXTERN="$DEV_EXTERN"
-DEV_DMZ1="$DEV_DMZ1"
-DEV_LAN1="$DEV_LAN1"
-DEV_LAN2="$DEV_LAN2"
-DEV_LAN3="$DEV_LAN3"
-
-NET_INTERN="$NET_INTERN"
-NET_LAN1="$NET_LAN1"
-NET_LAN2="$NET_LAN2"
-NET_LAN3="$NET_LAN3"
-
-NET_DMZ1="$NET_DMZ1"
-NET_VPN0="$NET_VPN0"
-
-PRIVATE_VPN1="$PRIVATE_VPN1"
-PRIVATE_VPN2=""
-PRIVATE_VPN3=""
-PRIVATE_VPN4=""
-
-FW="iptables"
-
-DNS1="$DNS1"
-DNS2="$DNS2"
-DNS3="$DNS3"
-
-DNS_INTERN1="$DNS_INTERN1"
-DNS_INTERN2="$DNS_INTERN2"
 EOF
 
+# Netzwerkgeräte
+ask DEV_INTERN   "Name der internen Schnittstelle (z. B. ens18):"
+ask DEV_EXTERN   "Name der externen Schnittstelle:" "$DEFAULT_DEV_EXTERN"
+ask DEV_DMZ1     "Name der DMZ-Schnittstelle (z. B. ens20):"
+ask DEV_LAN1     "Name der LAN1-Schnittstelle:"
+ask DEV_LAN2     "LAN2 (optional):"
+ask DEV_LAN3     "LAN3 (optional):"
+
+# Netzwerke
+ask NET_INTERN   "Internes Netz (CIDR, z. B. 192.168.104.0/24):"
+ask NET_LAN1     "LAN1 Netz (z. B. 10.10.10.0/24):"
+ask NET_LAN2     "LAN2 Netz (optional):"
+ask NET_LAN3     "LAN3 Netz (optional):"
+ask NET_DMZ1     "DMZ Netz (z. B. 172.16.16.0/24):"
+ask NET_VPN0     "VPN Netz (z. B. 10.8.0.0/24):"
+
+# VPN-User
+ask PRIVATE_VPN1 "OpenVPN User-IP (z. B. 10.8.0.6):"
+ask PRIVATE_VPN2 "OpenVPN User-IP 2 (optional):"
+ask PRIVATE_VPN3 "OpenVPN User-IP 3 (optional):"
+ask PRIVATE_VPN4 "OpenVPN User-IP 4 (optional):"
+
+# DNS
+ask DNS1         "Primärer externer DNS (z. B. 1.1.1.1):"
+ask DNS2         "Sekundärer externer DNS (z. B. 9.9.9.9):"
+ask DNS3         "Optionaler externer DNS:"
+ask DNS_INTERN1  "Interner DNS1 (z. B. 192.168.104.11):"
+ask DNS_INTERN2  "Interner DNS2 (optional):"
+
+# Firewall-Tool
+echo 'FW="iptables"' >> "$TARGET"
+
 chmod +x "$TARGET"
-echo "Konfiguration erfolgreich gespeichert in $TARGET."
+dialog --msgbox "Konfiguration gespeichert in $TARGET" 7 40
+clear
