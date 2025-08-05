@@ -1,1 +1,0 @@
-/home/micro/entwicklung/firewall/rules-available/samsung1.sh

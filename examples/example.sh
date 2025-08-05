@@ -3,13 +3,14 @@
 # Simple Firewall-Script with iptables
 # only IPv4
 #
-# (c) by Wutze 2006-18 Version 3.0
+# (c) by Wutze 2006-25 Version 4.0 as bifroest2
 #
 # This file is copyright under the latest version of the EUPL.
 # Please see LICENSE file for your rights under this license.
 # Version 1.x
 #
 # Twitter -> @HuWutze
+# Repo: github
 
 ## funktionstüchtiges Beispiel-Script
 ## Du kannst es einschalten mit:

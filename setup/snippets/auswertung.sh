@@ -1,4 +1,17 @@
 #!/bin/bash
+#
+# Simple Firewall-Script with iptables
+# only IPv4
+#
+# (c) by Wutze 2006-25 Version 4.0 as bifroest2
+#
+# This file is copyright under the latest version of the EUPL.
+# Please see LICENSE file for your rights under this license.
+# Version 1.x
+#
+# Twitter -> @HuWutze
+# Repo: github
+
 # Datei wertet das am Monatsende angelegte Logfile aus
 # und zeigt auf der Konsole die Top 20 bzw. Top 10 an
 # zudem die verwendeten Ports und die Aktionen, die du in deinen Regeln definiert hast
