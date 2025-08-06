@@ -68,13 +68,13 @@ $FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -j LOG --log-prefix "[FW] DROP-SYN-FL
 
 # TCP RST-Flood-Schutz
 $FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -m limit --limit 4/s --limit-burst 10 -j ACCEPT
-$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -j DROP
 $FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -j LOG --log-prefix "[FW] DROP-RST-FLOOD "
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -j DROP
 
 # ICMP Echo-Flood-Schutz
 $FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -m limit --limit 4/s --limit-burst 10 -j ACCEPT
-$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -j DROP
 $FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -j LOG --log-prefix "[FW] DROP-ICMP-FLOOD "
+$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -j DROP
 ## <- bis hier
 
 # Mache mal NAT
