@@ -242,6 +242,8 @@ Im Ordner snippets:
 
 ![Grafana Beispiel](doc/grafana.png)
 
+![Firewalllog mit Multitaila Beispiel](doc/firewalllog_multitail.png)
+
 ## Wünsche/Zukunft
 
 Es gibt noch viele Möglichkeiten das ganze Set zu erweitern. Einiges wird sicherlich auffallen, wenn das Firewallscript ohne Parameter gestartet wird. Speziell die Funktion ```enable/disable [rulename]``` wäre schön wenn ich das irgendwann mal automatisiert bekäme. ;o)
