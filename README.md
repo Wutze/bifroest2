@@ -182,7 +182,7 @@ Die Links _müssen_ die Endung ``` sh ``` besitzen, da sie sonst nicht automatis
 
 ## "versteckte" Einstellungen
 
-In der ```ende.sh``` befinden sich folgende Zeilen:
+In der ```/main/ende.sh``` befinden sich folgende Zeilen:
 
 ```
 # TCP SYN-Flood-Schutz
@@ -218,6 +218,14 @@ Das ist nützlich, um:
 
 - normales TCP-Verhalten nicht zu blockieren (z. B. Verbindungsabbrüche)
 - aber Missbrauch zu verhindern (z. B. bei RST-Flood-Angriffen)
+**erste Zeile conlimit**
+
+- syn → Nur neue Verbindungen (SYN-Pakete, der erste Schritt im TCP-Handshake).
+- -m connlimit → Verwendet das connlimit-Modul, um Verbindungen pro Quell-IP zu zählen.
+- connlimit-above 20 → Wenn eine Quell-IP mehr als 20 gleichzeitige Verbindungen aufbaut...
+
+Schutz gegen Verbindungsflut von einer einzelnen IP
+→ z. B. Bots, Scanner oder Angreifer, die viele parallele Verbindungen aufbauen.
 
 ## Snippets
 
