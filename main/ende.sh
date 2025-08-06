@@ -61,14 +61,6 @@ do
 done
 
 ## Flooding Regeln
-### geändert wegen Zugriff EQS von 1 auf 4!!
-## mal deaktiviert und durch neue Regeln ersetzt
-## 14.07.25
-#$FW -A FORWARD -p tcp --syn -m limit --limit 4/s -j ACCEPT
-#$FW -A FORWARD -p tcp --tcp-flags SYN,ACK,FIN,RST RST -m limit --limit 4/s -j ACCEPT
-#$FW -A FORWARD -p icmp --icmp-type echo-request -m limit --limit 4/s -j ACCEPT
-
-## von hier -> 14.07.25
 # TCP SYN-Flood-Schutz
 $FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -m connlimit --connlimit-above 20 -j DROP
 $FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -m limit --limit 4/s --limit-burst 10 -j ACCEPT
