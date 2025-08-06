@@ -1,1 +1,0 @@
-../rules-available/intern.sh

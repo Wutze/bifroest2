@@ -1,1 +1,0 @@
-../rules-available/wlan.sh
