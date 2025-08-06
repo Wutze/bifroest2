@@ -218,6 +218,7 @@ Das ist nützlich, um:
 
 - normales TCP-Verhalten nicht zu blockieren (z. B. Verbindungsabbrüche)
 - aber Missbrauch zu verhindern (z. B. bei RST-Flood-Angriffen)
+
 **erste Zeile conlimit**
 
 - syn → Nur neue Verbindungen (SYN-Pakete, der erste Schritt im TCP-Handshake).
