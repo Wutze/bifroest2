@@ -1,10 +1,12 @@
 # 🛡️ bifroest – Ein modulares Firewall-Skript für iptables
 
-`bifroest2` ist ein robustes, einfach verständliches und modular aufgebautes Firewall-Framework auf Basis von `iptables`. Es richtet sich an Admins und Power-User, die klare, nachvollziehbare Regeln für IPv4-Netzwerke brauchen – ohne Blackbox und ohne komplexe Tools wie `firewalld` oder `nftables`. What You See Is What You Get - WYSIWYG - ohne zusätzlichen Schnick-Schnack.
+`bifroest2` ist ein robustes, einfach verständliches und modular aufgebautes Firewall-Framework auf Basis von `iptables`. Es richtet sich an Admins und Power-User, die klare, nachvollziehbare Regeln für IPv4-Netzwerke brauchen – ohne Blackbox und ohne komplexe Tools wie `firewalld` oder `nftables`. "What You See Is What You Get" - WYSIWYG - ohne zusätzlichen kunterbunten Schnick-Schnack, also einfach Firewall. ;o)
+
+Ich habe das Script inzwischen seit 2006 in Verwendung, auf den verschiedensten Systemen und bei vielen Firmen, mit vielen Administratoren. Bisher hat sich jeder in den Aufbau und die Funktionsweise problemlos einarbeiten können, da alle Firewallregeln übersichtlich gestaltet sind und von nichts ablenken. Es ist eindeutig zu sehen, welche Regel welche Aufgaben zu erfüllen hat. Es ist einfach nur eine Firewall, ohne jede Ablenkung vom wesentlichen.
 
 ---
 
-## 🔍 Warum bifroest?
+## 🔍 Warum bifroest2?
 
 - ✅ **Modularer Aufbau** – Regeln in separaten, einfach zu wartenden Shell-Skripten (`rules-enabled/*.sh`)
 - 🔄 **Fehlertolerant** – Syntaxfehler in einzelnen Regeldateien verhindern nicht das Laden anderer Regeln
@@ -37,13 +39,13 @@
 ## 🚀 Schnellstart
 
 ```bash
-git clone https://github.com/Wutze/bifroest.git
-cd bifroest
-bash ./firewall.conf.sample
+git clone https://github.com/Wutze/bifroest2.git
+cd bifroest2
+bash ./setup.firewall.sh
 sudo ./firewall.sh start
 ```
 
-**Hinweis:** `iptables` muss installiert und aktiv sein. Das System sollte **IPv4-only** sein und `nftables` deaktiviert haben.
+**Hinweis:** `iptables` muss vorher installiert und aktiv sein. Das System sollte **IPv4-only** sein und `nftables` muss deaktiviert sein. (`systemctl disable nftables`) Getestet wurde das Script mit seiner neuen Veröffentlichung als bifroest2 auf einem nackten Debian 12 mit 2 Netzwerkkarten.
 
 ---
 
@@ -59,7 +61,23 @@ $FW -N $rulename
 current_object_s[$count]="10.10.10.0/24"
 current_object_d[$count]="0.0.0.0/0"
 
-$FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -p tcp --dport 80 -j ACCEPT
+$FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 10.10.10.61 -p tcp --dport 80 -j ACCEPT
+
+# $FW -> wie angegeben in der firewall.conf - iptables
+# -A -> weise zu Regelset
+# $rulename -> Name des Regelsets, welches in der Datei (hier "Alex") angegeben sein muss
+# -i -> Input-Device
+# $DEV_INTERN -> wie angegeben ind er firewall.conf, das Interne Netzwerk-Device
+# -o -> Output-Device
+# $DEV_EXTERN -> das Netzwerkgerät, auf welchem die Daten ausgehen sollen (meist ppp0)
+# -s -> Source, also "woher kommen die Pakete"
+# 10.10.10.61 -> woher genau kommen die Pakete, hier die IP-Adresse
+# -p -> Protokoll, TCP oder UDP
+# tcp -> siehe Zeile darüber
+# --dport -> Der Ziel-Port
+# 80 -> als Zielport ist Port 80 angegeben, also hier der Zugriff auf einen Webserver ohne SSL
+# -j ACCEPT -> Akzeptiere diese Regel genau so. Statt ACCEPT kann auch DROP eingetragen werden, das würde speziell hierfür die Kommunikation mit allen Webservern blockieren
+
 # Weitere spezifische Regeln für DNS, ICMP etc.
 ```
 
@@ -70,6 +88,7 @@ $FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -p tcp --dport 80 -j
 - **Keine festen Includes nötig** – Regeln werden dynamisch mit Bash geladen
 - **Nur gültige Regeln werden verarbeitet**, andere übersprungen
 - Skripte sind klar dokumentiert und leicht nachvollziehbar
+- Das Script "setup.firewall.sh" legt automatisch alle Variablen so an, dass nur das Interne Device per SSH erreichbar ist! Vorausgesetzt du legst die richtigen Netzwerkschnittstellen während des Setups fest. Mindestens zwei Netzwerkkarten sind notwendig. Das Script lässt auch wesentlich mehr zu.
 
 ---
 
@@ -85,26 +104,17 @@ git clone
 
 ```
 cd /opt/
-mkdir firewall
-cd firewall
 git clone https://github.com/Wutze/bifroest2
-```
+cd bifroest2
 
-Download zip Datei
-
-```
-wget https://github.com/Wutze/bifroest2/archive/master.zip
-unzip master.zip
-mkdir /opt/firewall
-cp -a firewall-master/. /opt/firewall
 ```
 
 ### Konfiguration
 
-Kopiere ``` firewall.conf.sample ``` nach ``` firewall.conf ```
+Die Konfiguration findest du nach dem Setup in der ``` firewall.conf ```
 
 - ``` firewall.conf ```
-Nicht jeder wird so viele Schnittstellen auf dem Router haben. Deswegen kann man die entsprechenden und nicht benutzten Variablen auch löschen, sie sind nicht unabdingbar notwendig, wenn die Schnittstellen nicht vorhanden sind. Sie dienen hier lediglich als Beispiel.
+Nicht jeder wird so viele Schnittstellen auf dem Router haben. Deswegen kann man die entsprechenden und nicht benutzten Variablen auch löschen, sie sind nicht unbedingt notwendig, wenn die Schnittstellen nicht vorhanden sind. Sie dienen hier lediglich als Beispiel.
 
 ```
 ## per Default alles offen oder alles zu?!
@@ -114,10 +124,6 @@ DEFAULT_STATUS="DROP"
 ## Schnittstellen definieren 
 DEV_INTERN="eth1" 
 DEV_EXTERN="ppp0" 
-DEV_DMZ1="eth3" 
-DEV_LAN1="eth0" 
-DEV_LAN2="eth2" 
-DEV_VPN1="tun0"
 ```
 
 Auch die im weiteren angegebenen Netzwerke, Ports usw. sind oft nur dann von Interesse, wenn man sehr viele Clients im eigenen Netzwerk betreibt. Ebenfalls können die Namen der Variablen so angepasst werden, so dass man sich selbst eigene Namenskonventionen entwickelt, die man sich auch merken kann.
@@ -135,11 +141,11 @@ Auch die im weiteren angegebenen Netzwerke, Ports usw. sind oft nur dann von Int
 
 Der Einfachheit halber werden die Firewallregeln mit jedem Funktionsaufruf vollständig gelöscht und neu aufgebaut. Falls jemand die Zugriffe auf diverse Regeln, z.B. mit collectd, loggen möchte, dann wird das nicht ohne weiteres funktionieren. Deswegen auch die Lösung mit influxdb2 und Grafana.
 
-## Anlegen der Regeln
+## Wichtige Regelsets und neuanlegen von Regeln
 
 ### Default Rulesets
 
-Die Default Regelsets sind ``` 98-input.sh ``` und  ``` 99-output.sh ```. Die Ziffern vor den Dateinamen sind notwendig und werden in genau dieser Reihenfolge abgearbeitet. Es sollte keine Datei mit Nummern oberhalb 98 angelegt werden. Es sei den Du weißt genau was Du tust. Außerdem werden diese beiden Regelsets direkt in die Firewall eingetragen, da sie für nur für OUTPUT und INPUT auf dem Router stehen. Alle weiteren Regeln definieren die anderen Dateien, die den Zugriff der Netzwerk-Clients regeln.
+Die Default Regelsets findest du als Link im Ordner rules-enabled. Sie sind bezeichnet als ``` 98-input.sh ``` und  ``` 99-output.sh ``` und dürfen nicht gelöscht werden. Die Ziffern vor den Links zum Dateinamen sind notwendig und werden in genau dieser Reihenfolge abgearbeitet. Es sollte keine Datei mit Nummern oberhalb 98 angelegt werden. Es sei den Du weißt genau was Du tust. Außerdem werden diese beiden Regelsets direkt in die Firewall eingetragen, da sie nur für OUTPUT und INPUT auf dem Router stehen. Alle weiteren Regeln definieren die anderen Dateien, die den Zugriff der Netzwerk-Clients regeln.
 
 Die hier mitgelieferte input.sh lässt jegliche Kommunikation aus den internen Netzwerken mit dem Router zu. Du musst sie also so anpassen, dass nur die Kommunikation erlaubt ist, die tatsächlich erlaubt sein soll. Denn denke daran, die meisten Hackerangriffe passieren meist aus dem internen Netzwerk!
 
@@ -181,3 +187,9 @@ Im Ordner snippets:
 2. Ein Start/Stop-Script für ``` /etc/init.d/ ```, einfach da hinein kopieren. Fertig
 
 3. Das Firewallscript wurde um eine weitere Funktion ergänzt. Du kannst nun das Firewall-Log in eine influxdb2 schreiben lassen, um damit den Verkehr auf dem Router sichtbar machen zu können. Mehr erfährst du dann [hier](snippets/influxdb/readme.md).
+
+## Wünsche/Zukunft
+
+Es gibt noch viele Möglichkeiten das ganze Set zu erweitern. Einiges wird sicherlich auffallen, wenn das Firewallscript ohne Parameter gestartet wird. Speziell die Funktion ```enable/disable [rulename]``` wäre schön wenn ich das irgendwann mal automatisiert bekäme. ;o)
+
+Es gibt noch weitere Ideen, wie man das ganze noch komfortabler machen kann. Sei es die Auswertung oder Statusanzeigen etc. Mal sehen wohin die Reise geht.
