@@ -238,6 +238,10 @@ Im Ordner snippets:
 
 3. Das Firewallscript wurde um eine weitere Funktion ergänzt. Du kannst nun das Firewall-Log in eine influxdb2 schreiben lassen, um damit den Verkehr auf dem Router sichtbar machen zu können. Mehr erfährst du dann [hier](snippets/influxdb/readme.md).
 
+## Bilder
+
+![Grafana Beispiel](doc/grafana.png)
+
 ## Wünsche/Zukunft
 
 Es gibt noch viele Möglichkeiten das ganze Set zu erweitern. Einiges wird sicherlich auffallen, wenn das Firewallscript ohne Parameter gestartet wird. Speziell die Funktion ```enable/disable [rulename]``` wäre schön wenn ich das irgendwann mal automatisiert bekäme. ;o)
