@@ -235,19 +235,3 @@ Abschließen der Regel
 Zusamengesetzt sieht die Regel nun so aus:
 
 ``` $FW -A $rulename -i $DEV_INTERN -o $DEV_EXTERN -s 192.168.100.8 -p tcp -m multiport --dport 80,443 -j ACCEPT  ## Das Notebook darf ins Internet ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
