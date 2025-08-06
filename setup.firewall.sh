@@ -66,25 +66,12 @@ EOF
 
 # Netzwerkgeräte
 ask DEV_INTERN   "Name der internen Schnittstelle (z. B. ens18)"
-ask DEV_EXTERN   "Name der externen Schnittstelle" "$DEFAULT_DEV_EXTERN"
+ask DEV_EXTERN   "Name der externen Schnittstelle (z.B. ppp0)" "$DEFAULT_DEV_EXTERN"
 ask DEV_DMZ1     "Name der DMZ-Schnittstelle (z. B. ens20)"
-ask DEV_LAN1     "Name der LAN1-Schnittstelle"
-ask DEV_LAN2     "LAN2 (optional)"
-ask DEV_LAN3     "LAN3 (optional)"
 
 # Netzwerke
 ask NET_INTERN   "Internes Netz (CIDR, z. B. 192.168.104.0/24)"
-ask NET_LAN1     "LAN1 Netz (z. B. 10.10.10.0/24)"
-ask NET_LAN2     "LAN2 Netz (optional)"
-ask NET_LAN3     "LAN3 Netz (optional)"
-ask NET_DMZ1     "DMZ Netz (z. B. 172.16.16.0/24)"
-ask NET_VPN0     "VPN Netz (z. B. 10.8.0.0/24)"
 
-# VPN-User
-ask PRIVATE_VPN1 "OpenVPN User-IP (z. B. 10.8.0.6)"
-ask PRIVATE_VPN2 "OpenVPN User-IP 2 (optional)"
-ask PRIVATE_VPN3 "OpenVPN User-IP 3 (optional)"
-ask PRIVATE_VPN4 "OpenVPN User-IP 4 (optional)"
 
 # DNS
 ask DNS1         "Primärer externer DNS (z. B. 1.1.1.1)"

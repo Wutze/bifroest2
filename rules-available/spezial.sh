@@ -17,5 +17,4 @@
 # Falls es Probleme gibt mit Netflix direkt im Webbrowser auf dem PC oder Fernseher gibt,
 # angeblich sei keine Verbindung zum Internet möglich, dann fehlt diese eine Zeile.
 
-#$FW -t mangle -o ppp0 --insert FORWARD 1 -p tcp --tcp-flags SYN,RST SYN -m tcpmss --mss 1400:65495 -j TCPMSS --clamp-mss-to-pmtu
 $FW -t mangle -o $DEV_EXTERN --insert FORWARD 1 -p tcp --tcp-flags SYN,RST SYN -m tcpmss --mss 1400:65495 -j TCPMSS --clamp-mss-to-pmtu

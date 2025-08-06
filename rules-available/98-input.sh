@@ -34,16 +34,9 @@ $FW -A INPUT -p icmp --icmp-type 8 -s 0/0 -m state --state NEW,ESTABLISHED,RELAT
 # Das beträfe http, https, ssh und alle weiteren Dienste, die auf dem Router unter Umständen laufen
 # Alle wären aus den lokalen Netzen erreichbar
 $FW -A INPUT -s $NET_INTERN -j ACCEPT
-$FW -A INPUT -s $NET_LAN1 -j ACCEPT
-$FW -A INPUT -s $NET_DMZ1 -j ACCEPT
-$FW -A INPUT -s $NET_VPN0 -j ACCEPT
 
 # Broadcast DHCP
 $FW -A INPUT -i $DEV_INTERN -s 0.0.0.0 -d 255.255.255.255 -p udp -m multiport --dport 67,68 -j ACCEPT
-$FW -A INPUT -i $DEV_LAN1 -s 0.0.0.0 -d 255.255.255.255 -p udp -m multiport --dport 67,68 -j ACCEPT
-$FW -A INPUT -i $DEV_LAN2 -s 0.0.0.0 -d 255.255.255.255 -p udp -m multiport --dport 67,68 -j ACCEPT
-$FW -A INPUT -i $DEV_LAN3 -s 0.0.0.0 -d 255.255.255.255 -p udp -m multiport --dport 67,68 -j ACCEPT
-$FW -A INPUT -i $DEV_DMZ1 -s 0.0.0.0 -d 255.255.255.255 -p udp -m multiport --dport 67,68 -j ACCEPT
 
 # Webserver erlauben
 $FW -A INPUT -p tcp -i $DEV_EXTERN -m multiport --dport 80,443 -j ACCEPT	# Auf dem Router läuft ein Webserver, der darf Anfragen annehmen
@@ -52,11 +45,6 @@ $FW -I INPUT -p tcp --dport 80 -i $DEV_EXTERN -m state --state NEW -m recent --s
 $FW -I INPUT -p tcp --dport 80 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP
 $FW -I INPUT -p tcp --dport 443 -i $DEV_EXTERN -m state --state NEW -m recent --set
 $FW -I INPUT -p tcp --dport 443 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP
-
-## OpenTTD Input
-#$FW -A INPUT -p udp --dport 3979 -i $DEV_EXTERN -j ACCEPT
-#$FW -A INPUT -p tcp --dport 3979 -i $DEV_EXTERN -j ACCEPT
-
 
 ## Alles was einmal rausgelassen wurde, darf auch zurück antworten
 $FW -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
