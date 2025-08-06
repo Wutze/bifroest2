@@ -30,16 +30,14 @@ $FW -A INPUT -i lo -j ACCEPT
 ## Auf einen Ping antworten darf das Ding auch
 $FW -A INPUT -p icmp --icmp-type 8 -s 0/0 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT
 
-# Anfragen aus den privaten Netzen, DMZ oder VPN erlauben
-# Das beträfe http, https, ssh und alle weiteren Dienste, die auf dem Router unter Umständen laufen
-# Alle wären aus den lokalen Netzen erreichbar
-$FW -A INPUT -s $NET_INTERN -j ACCEPT
-
 # Broadcast DHCP
 $FW -A INPUT -i $DEV_INTERN -s 0.0.0.0 -d 255.255.255.255 -p udp -m multiport --dport 67,68 -j ACCEPT
 
 # Webserver erlauben
 $FW -A INPUT -p tcp -i $DEV_EXTERN -m multiport --dport 80,443 -j ACCEPT	# Auf dem Router läuft ein Webserver, der darf Anfragen annehmen
+
+$FW -A INPUT -p tcp -i $DEV_INTERN -m multiport --dport 22,80,443 -j ACCEPT # ssh Dienst, Webserver intern erlauben
+
 ### flooding/ddos blocken
 $FW -I INPUT -p tcp --dport 80 -i $DEV_EXTERN -m state --state NEW -m recent --set
 $FW -I INPUT -p tcp --dport 80 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP
