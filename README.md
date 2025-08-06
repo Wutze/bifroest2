@@ -1,6 +1,6 @@
 # 🛡️ bifroest – Ein modulares Firewall-Skript für iptables
 
-`bifroest` ist ein robustes, einfach verständliches und modular aufgebautes Firewall-Framework auf Basis von `iptables`. Es richtet sich an Admins und Power-User, die klare, nachvollziehbare Regeln für IPv4-Netzwerke brauchen – ohne Blackbox und ohne komplexe Tools wie `firewalld` oder `nftables`.
+`bifroest2` ist ein robustes, einfach verständliches und modular aufgebautes Firewall-Framework auf Basis von `iptables`. Es richtet sich an Admins und Power-User, die klare, nachvollziehbare Regeln für IPv4-Netzwerke brauchen – ohne Blackbox und ohne komplexe Tools wie `firewalld` oder `nftables`. What You See Is What You Get - WYSIWYG - ohne zusätzlichen Schnick-Schnack.
 
 ---
 
@@ -11,7 +11,8 @@
 - 🔒 **Sicher gegen Lockouts** – keine Übernahme fehlerhafter Regeln
 - 🧱 **Strukturierte Chains pro Objekt/Zone** – z. B. `ALEX`, `GAST`, `IOT`
 - 📜 **Lesbares Logging** und saubere Trennung von Regeltyp & Zielsystem
-- 🧠 **Leicht verständlich** – ideal zum Lernen oder für den produktiven Einsatz in kleinen bis mittleren Netzwerken. Es kann aber auch "ganz groß"
+- 🧠 **Leicht verständlich** – ideal zum Lernen oder für den produktiven Einsatz in kleinen bis mittleren Netzwerken. Es kann aber auch "ganz groß"!
+- 📊 **Grafische Auswertung** – Influxdb2 und Grafana werten für dich aus und zeigen die Vorgänge der letzten Zeit an
 
 ---
 
@@ -19,6 +20,7 @@
 
 ```bash
 .
+├── setup             # Scriptdateien für Grafana und Co.
 ├── main/
 │   ├── init.sh       # Setzt Interfaces, Defaults, vorbereitet iptables
 │   └── ende.sh       # Verarbeitet Regel-Arrays, beendet Skript
@@ -37,6 +39,7 @@
 ```bash
 git clone https://github.com/Wutze/bifroest.git
 cd bifroest
+bash ./firewall.conf.sample
 sudo ./firewall.sh start
 ```
 
@@ -72,32 +75,35 @@ $FW -A $rulename -i $DEV_LAN1 -o $DEV_EXTERN -s 10.10.10.61 -p tcp --dport 80 -j
 
 ## ❤️ Lizenz & Mitmachen
 
-`bifroest` steht unter der [EUPL](LICENSE). Pull Requests und Feedback sind willkommen!
+`bifroest2` steht unter der [EUPL](LICENSE). Pull Requests und Feedback sind willkommen!
 
-# Installation
+## Installation
 
 Das Firewallscript am besten nach ``` /opt/firewall/ ``` kopieren
 
 git clone
+
 ```
 cd /opt/
 mkdir firewall
 cd firewall
-git clone https://github.com/Wutze/firewall
+git clone https://github.com/Wutze/bifroest2
 ```
 
 Download zip Datei
+
 ```
-wget https://github.com/Wutze/firewall/archive/master.zip
+wget https://github.com/Wutze/bifroest2/archive/master.zip
 unzip master.zip
 mkdir /opt/firewall
 cp -a firewall-master/. /opt/firewall
 ```
 
-# Konfiguration
+### Konfiguration
+
 Kopiere ``` firewall.conf.sample ``` nach ``` firewall.conf ```
 
-* ``` firewall.conf ```
+- ``` firewall.conf ```
 Nicht jeder wird so viele Schnittstellen auf dem Router haben. Deswegen kann man die entsprechenden und nicht benutzten Variablen auch löschen, sie sind nicht unabdingbar notwendig, wenn die Schnittstellen nicht vorhanden sind. Sie dienen hier lediglich als Beispiel.
 
 ```
@@ -116,23 +122,22 @@ DEV_VPN1="tun0"
 
 Auch die im weiteren angegebenen Netzwerke, Ports usw. sind oft nur dann von Interesse, wenn man sehr viele Clients im eigenen Netzwerk betreibt. Ebenfalls können die Namen der Variablen so angepasst werden, so dass man sich selbst eigene Namenskonventionen entwickelt, die man sich auch merken kann.
 
-## Benutzung der Firewall, Starten, Stoppen usw.
+### Benutzung der Firewall, Starten, Stoppen usw
 
-* Mit dem Aufruf ``` ./firewall help ``` wird Dir der Hilfetext angezeigt.
-* Die Firewall selbst kann dann mit ``` ./firewall start ``` oder ``` ./firewall stop ``` gestartet oder gestoppt werden.
-* ``` ./firewall backup ``` erstellt ein Backup der funktionierenden Firewall derzeit nach ``` /tmp/ ```
-* ``` ./firewall restore ``` spielt das Backup zurück. Ist die Firewall vorher nicht aktiv gewesen, nach dem Restore wird sie es sein.
-* ``` ./firewall debug 1 ``` schaltet das erweiterte Logging in die ``` /var/log/syslog ``` ein. Im Normalfall sind die Einträge, die die Firewall tätigt, auf 3 Meldungen begrenzt, da sonst das Logfile zu groß werden würde.
-* ``` ./firewall debug 0 ``` schaltet das Logging wieder in den Normalszustand zurück.
+- Mit dem Aufruf ``` ./firewall help ``` wird Dir der Hilfetext angezeigt.
+- Die Firewall selbst kann dann mit ``` ./firewall start ``` oder ``` ./firewall stop ``` gestartet oder gestoppt werden.
+- ``` ./firewall backup ``` erstellt ein Backup der funktionierenden Firewall derzeit nach ``` /tmp/ ```
+- ``` ./firewall restore ``` spielt das Backup zurück. Ist die Firewall vorher nicht aktiv gewesen, nach dem Restore wird sie es sein.
+- ``` ./firewall debug 1 ``` schaltet das erweiterte Logging in die ``` /var/log/syslog ``` ein. Im Normalfall sind die Einträge, die die Firewall tätigt, auf 3 Meldungen begrenzt, da sonst das Logfile zu groß werden würde.
+- ``` ./firewall debug 0 ``` schaltet das Logging wieder in den Normalszustand zurück.
 
-## Hinweis:
+### Hinweis
 
-Der Einfachheit halber wird das Firewallscript mit jedem Funktionsaufruf vollständig gelöscht und neu aufgebaut. Falls jemand die Zugriffe auf diverse Regeln, z.B. mit collectd, loggen möchte, das wird nicht ohne weiteres funktionieren.
+Der Einfachheit halber werden die Firewallregeln mit jedem Funktionsaufruf vollständig gelöscht und neu aufgebaut. Falls jemand die Zugriffe auf diverse Regeln, z.B. mit collectd, loggen möchte, dann wird das nicht ohne weiteres funktionieren. Deswegen auch die Lösung mit influxdb2 und Grafana.
 
-Weitere Funktionen sind derzeit in Arbeit.
+## Anlegen der Regeln
 
-# Anlegen der Regeln
-## Default Rulesets
+### Default Rulesets
 
 Die Default Regelsets sind ``` 98-input.sh ``` und  ``` 99-output.sh ```. Die Ziffern vor den Dateinamen sind notwendig und werden in genau dieser Reihenfolge abgearbeitet. Es sollte keine Datei mit Nummern oberhalb 98 angelegt werden. Es sei den Du weißt genau was Du tust. Außerdem werden diese beiden Regelsets direkt in die Firewall eingetragen, da sie für nur für OUTPUT und INPUT auf dem Router stehen. Alle weiteren Regeln definieren die anderen Dateien, die den Zugriff der Netzwerk-Clients regeln.
 
@@ -142,32 +147,32 @@ Die output.sh ist hier schon etwas feiner justiert. Sie definiert, wohin der Rou
 
 Damit sollten die Regeln für den Router klar sein.
 
-## Network-Rulesets
+### Network-Rulesets
 
 Es sind einige Beispiel-Regelsets unter ``` rules-available/ ``` enthalten. Jedes zeigt verschiedene Variationen und sollte daher aus sich heraus selbsterklärend sein.
 
-# Debugging
+## Debugging
 
 Es gibt zwei verschiedene Debugging Lösungen.
 
 1. Debug der Regelsets
 2. Debug des Firewall-Scripts
 
-## Debug Rulesets
+### Debug Rulesets
 
 Steuern lässt sich das Debugging der Regelsets in der firewall.conf. Die Variable ``` DEBUG_FW=1 ``` schaltet das Debugging ein und zeigt jeden Regelfall an, der nicht den Bedingungen entspricht die Du gesetzt hast. Hast Du das Debugging Standardmaäßig ausgeschaltet, was sinnvoll ist da sonst das syslog-File sehr voll werden kann, kannst Du mit ``` /opt/firewall/firewall debug 1 ``` das Logging einschalten, mit "0" dann natürlich wieder ausschalten.
 
-## Script-Debug
+### Script-Debug
 
 Mit ``` DEBUG=1 /opt/firewall/firewall [Options] ``` wird das Debugging des Scriptes eingeschaltet. Hier kannst Du mögliche (Schreib-) Fehler in Deinen Regelsets erkennen.
 
-# Regeln einschalten
+## Regeln einschalten
 
 Die Links _müssen_ die Endung ``` sh ``` besitzen, da sie sonst nicht automatisch eingelesen und aktiviert werden!
 
 ``` ln -s /opt/firewall/rules-available/ [ Dateiname.sh ] /opt/firewall/rules-enable/ [dateiname.sh] ```
 
-# Snippets
+## Snippets
 
 Im Ordner snippets:
 
