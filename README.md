@@ -15,6 +15,8 @@ Ich habe das Script inzwischen seit 2006 in Verwendung, auf den verschiedensten 
 - 📜 **Lesbares Logging** und saubere Trennung von Regeltyp & Zielsystem
 - 🧠 **Leicht verständlich** – ideal zum Lernen oder für den produktiven Einsatz in kleinen bis mittleren Netzwerken. Es kann aber auch "ganz groß"!
 - 📊 **Grafische Auswertung** – Influxdb2 und Grafana werten für dich aus und zeigen die Vorgänge der letzten Zeit an
+- 🖧 **Internet-Router** – Routing von und in das Internet mit einfachen Regeln
+- 🖥️ **Webserver** – Sichert deinen Web- oder jeden anderen Server perfekt (verhindert DDOS, flooding usw.)
 
 ---
 
@@ -177,6 +179,45 @@ Mit ``` DEBUG=1 /opt/firewall/firewall [Options] ``` wird das Debugging des Scri
 Die Links _müssen_ die Endung ``` sh ``` besitzen, da sie sonst nicht automatisch eingelesen und aktiviert werden!
 
 ``` ln -s /opt/firewall/rules-available/ [ Dateiname.sh ] /opt/firewall/rules-enable/ [dateiname.sh] ```
+
+## "versteckte" Einstellungen
+
+In der ```ende.sh``` befinden sich folgende Zeilen:
+
+```
+# TCP SYN-Flood-Schutz
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -m connlimit --connlimit-above 20 -j DROP
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -m limit --limit 4/s --limit-burst 10 -j ACCEPT
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --syn -j LOG --log-prefix "[FW] DROP-SYN-FLOOD "
+
+# TCP RST-Flood-Schutz
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -m limit --limit 4/s --limit-burst 10 -j ACCEPT
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -j DROP
+$FW -A FORWARD -i $DEV_EXTERN -p tcp --tcp-flags RST RST -j LOG --log-prefix "[FW] DROP-RST-FLOOD "
+
+# ICMP Echo-Flood-Schutz
+$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -m limit --limit 4/s --limit-burst 10 -j ACCEPT
+$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -j DROP
+$FW -A FORWARD -i $DEV_EXTERN -p icmp --icmp-type echo-request -j LOG --log-prefix "[FW] DROP-ICMP-FLOOD "
+```
+
+**Zur Erklärung, denn du kannst diese Werte verändern. Du solltest aber genau wissen was du tust.**
+
+-m limit --limit 4/s --limit-burst 10
+
+→ Dies ist ein Rate-Limiter, um zu viele dieser Pakete zu begrenzen:
+
+- max. 4 Pakete pro Sekunde erlaubt
+- bis zu 10 Pakete "burst" (in kurzer Zeit) erlaubt, bevor die Rate-Limiting-Grenze greift
+
+-j ACCEPT
+
+→ Die Pakete, die die Bedingungen erfüllen und unterhalb des Limits sind, werden durchgelassen.
+
+Das ist nützlich, um:
+
+- normales TCP-Verhalten nicht zu blockieren (z. B. Verbindungsabbrüche)
+- aber Missbrauch zu verhindern (z. B. bei RST-Flood-Angriffen)
 
 ## Snippets
 
