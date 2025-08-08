@@ -1,5 +1,7 @@
 # 🛡️ bifroest – A modular firewall script for iptables
 
+Automatically translated with deepl.com
+
 bifroest2 is a robust, easy-to-understand and modular firewall framework based on iptables. It is aimed at administrators and power users who need clear, comprehensible rules for IPv4 networks – without black boxes and without complex tools such as firewalld or nftables. ‘What You See Is What You Get’ – WYSIWYG – without any additional bells and whistles, just a simple firewall. ;o)
 
 I have been using the script since 2006 on a wide variety of systems and at many companies with many administrators. So far, everyone has been able to familiarise themselves with the structure and functionality without any problems, as all firewall rules are clearly laid out and nothing distracts from them. It is clear to see which rule has which task to perform. It is simply a firewall, without any distractions from the essentials.
@@ -31,6 +33,9 @@ I have been using the script since 2006 on a wide variety of systems and at many
 ├── rules-enabled/
 │   ├── 01-alex.sh    # Rule for Alex's devices
 │   ├── 02-iot.sh     # Rule for IoT network
+│   ├── 98-input.sh   # main rule
+│   ├── 99-output.sh  # main rule
+│   ├── 99-spezial.sh # main rule
 │   └── ...           # Additional object-based rule files
 ├── firewall.sh       # Starts the entire rule setup
 └── README.md

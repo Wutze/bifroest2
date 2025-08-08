@@ -33,6 +33,9 @@ Ich habe das Script inzwischen seit 2006 in Verwendung, auf den verschiedensten 
 ├── rules-enabled/
 │   ├── 01-alex.sh    # Regel für Alex’ Geräte
 │   ├── 02-iot.sh     # Regel für IoT-Netz
+│   ├── 98-input.sh   # main rule
+│   ├── 99-output.sh  # main rule
+│   ├── 99-spezial.sh # main rule
 │   └── ...           # Weitere objektbasierte Regeldateien
 ├── firewall.sh       # Startet den gesamten Regelaufbau
 └── README.md
