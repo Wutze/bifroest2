@@ -1,11 +1,21 @@
 [Unit]
-Description=Bifroest 3.x Firewall
-After=network.target
+Description=BiFroest IPv4 Firewall
+After=local-fs.target
+Before=network-pre.target
+Wants=network-pre.target
 
 [Service]
-Type=simple
-ExecStart=/bin/bash /opt/firewall/firewall start
-TimeoutStartSec=0
+Type=oneshot
+RemainAfterExit=yes
+
+WorkingDirectory=/opt/firewall
+ExecStart=/opt/firewall/firewall.sh start
 
 [Install]
-WantedBy=default.target
+WantedBy=multi-user.target
+
+
+#sudo systemctl daemon-reload
+#sudo systemctl enable bifroest-firewall.service
+#sudo systemctl start bifroest-firewall.service
+#sudo journalctl -u bifroest-firewall.service -b

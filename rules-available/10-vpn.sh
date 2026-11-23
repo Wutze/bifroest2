@@ -14,7 +14,7 @@
 
 ## Zwingend einzutragen
 ## Eintrag sollte unique sein!
-rulename="DMZ"
+rulename="OVPN"
 
 ## nicht verändern
 ## Diese beiden Zeilen erzeugen ein Array, welches in der "ende.sh" eingelesen und
@@ -33,31 +33,14 @@ $FW -N $rulename
 ## "current_object_d" kann jedoch leer bleiben.
 ######
 ## Source Host or Net
-current_object_s[$count]="172.16.16.0/24"
+current_object_s[$count]="0.0.0.0/0"
 ## Destination Host or Net
 current_object_d[$count]="0.0.0.0/0"
 ########################################################
 
-## Diese Einträge sind ausschließlich für die Update- bzw. Installationsfunktionen der 
-## einzelnen Virtuellen Maschinen gedacht! Anpassungen sind daher noch notwendig
-## wie das Ziel beispielsweise.
-#$FW -A $rulename -p tcp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53,80,443 -j ACCEPT ## DNS,HTTP/S
-#$FW -A $rulename -p udp -i $DEV_DMZ1 -o $DEV_INTERN -m multiport --dport 53 -j ACCEPT ## DNS
+$FW -I FORWARD -i $DEV_VPN1 -j ACCEPT
+$FW -I FORWARD -o $DEV_VPN1 -j ACCEPT
 
-## Intern darf alles
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_DMZ1 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -j ACCEPT
-
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -p udp -m multiport --dport 123 -j ACCEPT		# NTP fürs Netz zulassen nach ntp.home
-
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -d 192.168.104.11 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -p udp -m multiport --dport 53 -j ACCEPT	## DNS zu DNS3
-
-## Webserver DMZ
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_EXTERN -s 172.16.16.50 -p tcp -m multiport --dport 80,443 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_INTERN -s 172.16.16.50 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN1 -s 172.16.16.50 -j ACCEPT
-$FW -A $rulename -i $DEV_DMZ1 -o $DEV_LAN2 -s 172.16.16.50 -j ACCEPT
-
-
+$FW -A FORWARD -i $DEV_VPN1 -o $DEV_EXTERN -j ACCEPT
+$FW -t nat -A POSTROUTING -o $DEV_EXTERN -j MASQUERADE
+$FW -t nat -A POSTROUTING -s $NET_VPN1 -o ens18 -j MASQUERADE
