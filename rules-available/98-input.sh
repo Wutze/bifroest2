@@ -44,9 +44,9 @@ $FW -A INPUT -p udp -i $DEV_INTERN -m multiport --dport 1194 -j ACCEPT          
 
 ### flooding/ddos blocken
 $FW -I INPUT -p tcp --dport 80 -i $DEV_EXTERN -m state --state NEW -m recent --set
-$FW -I INPUT -p tcp --dport 80 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP
+$FW -I INPUT -p tcp --dport 80 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 10 -j DROP
 $FW -I INPUT -p tcp --dport 443 -i $DEV_EXTERN -m state --state NEW -m recent --set
-$FW -I INPUT -p tcp --dport 443 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP
+$FW -I INPUT -p tcp --dport 443 -i $DEV_EXTERN -m state --state NEW -m recent --update --seconds 60 --hitcount 10 -j DROP
 
 ## Alles was einmal rausgelassen wurde, darf auch zurück antworten
 $FW -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
